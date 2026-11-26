@@ -21,7 +21,35 @@ metalloproteins.
   protonation, apparent pKa, burial or site type, with metal markers.
 - 2D projections or a **pure-Qt orthographic 3D view** (drag to rotate,
   right-drag to pan, wheel to zoom, double-click to reset); PNG export.
+- **RDKit-enhanced 3D display** (v0.3.0): **Stick** and **Ball and stick**
+  styles that draw covalent bonds, with accurate bond perception when RDKit is
+  present.
 - CSV, JSON and state-mapped PDB export.
+
+## Optional: RDKit 3D visualization (inject with Wheel Plugin Manager)
+
+RDKit is **not bundled** with QAH and is **not required** by this plugin. It is
+only used to improve the 3D visualization (bond perception for the **Stick** and
+**Ball and stick** styles). Without it, the plugin still runs and falls back to
+distance-based bond perception.
+
+To enable the RDKit-enhanced display, inject RDKit **once** from the QAH GUI:
+
+1. Open **Plugins → Wheel Plugin Manager**.
+2. In the **Dependency injection** panel set:
+   - **Package:** `rdkit`
+   - **Target:** `global` (recommended) or `protonation_lab`
+   - Leave **No deps** unchecked.
+3. Click **Inject** and wait for “Dependency set ready”.
+4. **Restart QAH**, then open Protonation Lab → **Viewer** and choose
+   **Stick** or **Ball and stick**.
+
+Wheel Plugin Manager installs RDKit into `%USERPROFILE%\QAH\plugins\vendor\<target>\`
+and adds that folder to `sys.path` at QAH startup — no QAH rebuild and no change
+to the installed application directory. See
+`qah_plugin_state/protonation_lab_rdkit_injection.md` for the full guide and
+troubleshooting.
+
 
 ## Use
 
@@ -62,7 +90,9 @@ metal-bound sites remain the largest error sources. v0.2.0 adds the structure
 viewer and explicit metal/modified-residue reporting without changing the pKa
 core. v0.2.1 wraps the Viewer controls into a compact grid for 700 px screens.
 v0.2.2 adds a pure-Qt orthographic 3D view with mouse orbit, pan and zoom; the
-pKa core is unchanged.
+pKa core is unchanged. v0.3.0 adds RDKit-optional 3D stick/ball-and-stick
+rendering (bond perception via RDKit when injected, distance fallback otherwise);
+the pKa core is unchanged.
 
 ## License
 
