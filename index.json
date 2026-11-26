@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-11-26T22:30:58Z",
+  "updated": "2026-11-26T23:56:35Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -664,7 +664,7 @@
       "id": "protonation_lab",
       "name": "Protonation Lab",
       "author": "Acxel Orozco",
-      "description": "Structure-based pH-dependent protonation and pKa analysis for proteins and metalloproteins with residue templates, solvent-accessible burial, screened continuum electrostatics, mean-field titration, Monte Carlo microstates and protonated-coordinate/CSV/JSON export. RDKit-enhanced 3D stick/ball-and-stick visualization.",
+      "description": "Structure-based pH-dependent protonation and pKa analysis for proteins and metalloproteins with residue templates, solvent-accessible burial, screened continuum electrostatics, mean-field titration, Monte Carlo microstates and protonated-coordinate/CSV/JSON export. RDKit-enhanced stick/ball-and-stick 3D and non-blocking cartoon (helix/sheet/loop) rendering via MDAnalysis DSSP.",
       "category": "analysis",
       "type": "python",
       "dependencies": [],
@@ -736,9 +736,19 @@
           "changelog": "Protonation Lab 0.3.0: RDKit-optional Stick/Ball-and-stick 3D visualization. Bond perception via RDKit when injected (Wheel Plugin Manager), covalent-radius distance fallback otherwise. Fixed bond-index remap, numpy .norm fallback, and unhashable-set bugs. pKa core unchanged.",
           "published": "2026-11-26T22:30:58Z",
           "yanked": false
+        },
+        {
+          "version": "0.4.0",
+          "path": "plugins/protonation_lab/0.4.0/protonation_lab-0.4.0.qplugin.zip",
+          "url": "",
+          "sha256": "bc2c12f0d47532e3ff52fd4759684667980bd3efa1f15a674660d640882bb1d8",
+          "size": 277513,
+          "changelog": "Protonation Lab 0.4.0: non-blocking cartoon (helix/sheet/loop) visualization. Secondary structure from MDAnalysis DSSP (bundled) computed in a worker thread, with HELIX/SHEET-record fallback; helix rose, sheet amber arrows, loop slate. No RDKit/injection needed for cartoon. pKa core unchanged.",
+          "published": "2026-11-26T23:56:35Z",
+          "yanked": false
         }
       ],
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "id": "pydft_molecule_lab",

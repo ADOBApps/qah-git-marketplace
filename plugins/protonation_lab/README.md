@@ -24,6 +24,11 @@ metalloproteins.
 - **RDKit-enhanced 3D display** (v0.3.0): **Stick** and **Ball and stick**
   styles that draw covalent bonds, with accurate bond perception when RDKit is
   present.
+- **Cartoon (helix/sheet/loop) display** (v0.4.0): secondary structure assigned
+  by **MDAnalysis DSSP** (bundled with QAH) in a worker thread, with a
+  HELIX/SHEET-record fallback. Helices are rose ribbons, sheets amber with
+  arrowheads, loops slate tubes. Non-blocking on large proteins; no extra
+  dependency and no RDKit needed for cartoon.
 - CSV, JSON and state-mapped PDB export.
 
 ## Optional: RDKit 3D visualization (inject with Wheel Plugin Manager)
@@ -92,7 +97,9 @@ core. v0.2.1 wraps the Viewer controls into a compact grid for 700 px screens.
 v0.2.2 adds a pure-Qt orthographic 3D view with mouse orbit, pan and zoom; the
 pKa core is unchanged. v0.3.0 adds RDKit-optional 3D stick/ball-and-stick
 rendering (bond perception via RDKit when injected, distance fallback otherwise);
-the pKa core is unchanged.
+the pKa core is unchanged. v0.4.0 adds a non-blocking cartoon (helix/sheet/loop)
+representation using MDAnalysis DSSP assigned in a worker thread, with a
+HELIX/SHEET-record fallback; the pKa core is unchanged.
 
 ## License
 
