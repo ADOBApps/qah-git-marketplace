@@ -29,31 +29,35 @@ metalloproteins.
   HELIX/SHEET-record fallback. Helices are rose ribbons, sheets amber with
   arrowheads, loops slate tubes. Non-blocking on large proteins; no extra
   dependency and no RDKit needed for cartoon.
+- **Experimental QM hints** (v0.5.0): single-point pydft descriptors
+  (Mulliken charges, HOMO/LUMO, gap, electrophilicity) for small model compounds
+  of residue types, shown in a **QM** column and the report. They are hints for
+  excluded/modified residues, **not** validated pKa values; transition metals are
+  not covered. Requires the pydft stack (see injection below).
 - CSV, JSON and state-mapped PDB export.
 
-## Optional: RDKit 3D visualization (inject with Wheel Plugin Manager)
+## Optional features and injection (Wheel Plugin Manager)
 
-RDKit is **not bundled** with QAH and is **not required** by this plugin. It is
-only used to improve the 3D visualization (bond perception for the **Stick** and
-**Ball and stick** styles). Without it, the plugin still runs and falls back to
-distance-based bond perception.
+Some features need extra Python packages that are **not bundled** and **not
+required**: RDKit (accurate stick bonds) and the pydft DFT stack (experimental QM
+hints). The cartoon uses **MDAnalysis**, which is already bundled, so it needs no
+injection. Everything runs without these extras.
 
-To enable the RDKit-enhanced display, inject RDKit **once** from the QAH GUI:
+Install once from the QAH GUI:
 
-1. Open **Plugins → Wheel Plugin Manager**.
-2. In the **Dependency injection** panel set:
-   - **Package:** `rdkit`
-   - **Target:** `global` (recommended) or `protonation_lab`
-   - Leave **No deps** unchecked.
-3. Click **Inject** and wait for “Dependency set ready”.
-4. **Restart QAH**, then open Protonation Lab → **Viewer** and choose
-   **Stick** or **Ball and stick**.
+1. Open **Plugins → Wheel Plugin Manager → Dependency injection**.
+2. Set **Package** and **Target** (`global` recommended, or `protonation_lab` for
+   a private set):
+   - **Stick / Ball and stick**: Package `rdkit`, No deps unchecked.
+   - **Experimental QM hints**: Package `pydft pyqint pylebedev`,
+     check **No deps** to reuse QAH's numpy/scipy/numba (CPU-only, no GPU).
+3. Click **Inject**, wait for “Dependency set ready”, then **Restart QAH**.
 
-Wheel Plugin Manager installs RDKit into `%USERPROFILE%\QAH\plugins\vendor\<target>\`
-and adds that folder to `sys.path` at QAH startup — no QAH rebuild and no change
-to the installed application directory. See
-`qah_plugin_state/protonation_lab_rdkit_injection.md` for the full guide and
-troubleshooting.
+Packages are unpacked under `%USERPROFILE%\QAH\plugins\vendor\<target>\` and added
+to `sys.path` at startup — no QAH rebuild and no change to the installed
+application directory. The **Help** tab in the plugin repeats these steps and the
+plugin degrades gracefully when a package is absent (the QM button explains how
+to inject pydft). Full guide: `qah_plugin_state/protonation_lab_rdkit_injection.md`.
 
 
 ## Use
@@ -99,7 +103,11 @@ pKa core is unchanged. v0.3.0 adds RDKit-optional 3D stick/ball-and-stick
 rendering (bond perception via RDKit when injected, distance fallback otherwise);
 the pKa core is unchanged. v0.4.0 adds a non-blocking cartoon (helix/sheet/loop)
 representation using MDAnalysis DSSP assigned in a worker thread, with a
-HELIX/SHEET-record fallback; the pKa core is unchanged.
+HELIX/SHEET-record fallback; the pKa core is unchanged. v0.5.0 adds a progress
+bar, fast KD-tree bond perception for large proteins, metalloprotein-safe RDKit
+atom handling (element casing), and optional experimental pydft QM hints
+(Mulliken/HOMO-LUMO/electrophilicity) for residue model compounds; the pKa core
+is unchanged.
 
 ## License
 
