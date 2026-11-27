@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-11-27T00:13:09Z",
+  "updated": "2026-11-27T00:49:41Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -664,7 +664,7 @@
       "id": "protonation_lab",
       "name": "Protonation Lab",
       "author": "Acxel Orozco",
-      "description": "Structure-based pH-dependent protonation and pKa analysis for proteins and metalloproteins with residue templates, solvent-accessible burial, screened continuum electrostatics, mean-field titration, Monte Carlo microstates and protonated-coordinate/CSV/JSON export. RDKit-enhanced stick/ball-and-stick 3D, non-blocking cartoon (helix/sheet/loop) via MDAnalysis DSSP, and optional experimental pydft QM hints (Mulliken/HOMO-LUMO/electrophilicity).",
+      "description": "Structure-based pH-dependent protonation and pKa analysis for proteins and metalloproteins with residue templates, solvent-accessible burial, screened continuum electrostatics, mean-field titration, Monte Carlo microstates and protonated-coordinate/CSV/JSON export. RDKit stick/ball-and-stick 3D, non-blocking cartoon (helix/sheet/loop) via MDAnalysis DSSP, and an optional experimental QM hybrid with selectable pure-Python backends (pydft, PySCF, TBMaLT) for electron descriptors.",
       "category": "analysis",
       "type": "python",
       "dependencies": [],
@@ -756,9 +756,19 @@
           "changelog": "Protonation Lab 0.5.0: progress bar; metalloprotein-safe RDKit atom casing (CU) and KD-tree bond perception (6F5K 1.73s -> 0.125s); optional experimental pydft QM hints (Mulliken/HOMO-LUMO/electrophilicity) via a worker thread with a QM column and report; Help now documents RDKit and pydft/pyqint/pylebedev injection. pKa core unchanged.",
           "published": "2026-11-27T00:13:09Z",
           "yanked": false
+        },
+        {
+          "version": "0.6.0",
+          "path": "plugins/protonation_lab/0.6.0/protonation_lab-0.6.0.qplugin.zip",
+          "url": "",
+          "sha256": "9970d570f8382bf581549be8b553ca9dbd31b0f38007d8d4a1e113daf0c84110",
+          "size": 286673,
+          "changelog": "Protonation Lab 0.6.0: selectable pure-Python QM backends for the experimental hybrid (pydft verified; PySCF 2.15.1 verified with ddPCM solvent and ECP for metals; TBMaLT DFTB scaffold). Backend selector + WPM vendor-path activation; Help documents injection for pydft/pyscf/tbmalt. pKa core unchanged.",
+          "published": "2026-11-27T00:49:41Z",
+          "yanked": false
         }
       ],
-      "version": "0.5.0"
+      "version": "0.6.0"
     },
     {
       "id": "pydft_molecule_lab",

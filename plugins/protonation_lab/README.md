@@ -29,35 +29,40 @@ metalloproteins.
   HELIX/SHEET-record fallback. Helices are rose ribbons, sheets amber with
   arrowheads, loops slate tubes. Non-blocking on large proteins; no extra
   dependency and no RDKit needed for cartoon.
-- **Experimental QM hints** (v0.5.0): single-point pydft descriptors
-  (Mulliken charges, HOMO/LUMO, gap, electrophilicity) for small model compounds
-  of residue types, shown in a **QM** column and the report. They are hints for
-  excluded/modified residues, **not** validated pKa values; transition metals are
-  not covered. Requires the pydft stack (see injection below).
+- **Experimental QM hints** (v0.5.0; v0.6.0 adds backend selection): electronic
+  descriptors (Mulliken charges, HOMO/LUMO, gap, electrophilicity) for small
+  model compounds of residue types, shown in a **QM** column and the report.
+  Selectable **backends**: `pydft` (verified), `pyscf` (ddPCM solvent + ECP for
+  metals), `tbmalt` (DFTB, scaffolded). These are hints for excluded/modified
+  residues, **not** validated pKa values; transition metals need PySCF/ECP.
+  All backends are pure-Python and installed with Wheel Plugin Manager.
 - CSV, JSON and state-mapped PDB export.
 
 ## Optional features and injection (Wheel Plugin Manager)
 
 Some features need extra Python packages that are **not bundled** and **not
-required**: RDKit (accurate stick bonds) and the pydft DFT stack (experimental QM
-hints). The cartoon uses **MDAnalysis**, which is already bundled, so it needs no
+required**: RDKit (accurate stick bonds) and a QM backend (experimental hints).
+The cartoon uses **MDAnalysis**, which is already bundled, so it needs no
 injection. Everything runs without these extras.
 
 Install once from the QAH GUI:
 
 1. Open **Plugins → Wheel Plugin Manager → Dependency injection**.
 2. Set **Package** and **Target** (`global` recommended, or `protonation_lab` for
-   a private set):
+   a private set). All are pure-Python wheels:
    - **Stick / Ball and stick**: Package `rdkit`, No deps unchecked.
-   - **Experimental QM hints**: Package `pydft pyqint pylebedev`,
-     check **No deps** to reuse QAH's numpy/scipy/numba (CPU-only, no GPU).
+   - **QM backend `pydft`** (verified): Package `pydft pyqint pylebedev`, check
+     **No deps** to reuse QAH's numpy/scipy/numba.
+   - **QM backend `pyscf`** (ddPCM solvent, ECP for metals): Package `pyscf`.
+   - **QM backend `tbmalt`** (DFTB): Package `tbmalt` (torch and ase are already
+     bundled); it also needs DFTB Slater-Koster files (mio/3ob).
 3. Click **Inject**, wait for “Dependency set ready”, then **Restart QAH**.
 
-Packages are unpacked under `%USERPROFILE%\QAH\plugins\vendor\<target>\` and added
-to `sys.path` at startup — no QAH rebuild and no change to the installed
-application directory. The **Help** tab in the plugin repeats these steps and the
-plugin degrades gracefully when a package is absent (the QM button explains how
-to inject pydft). Full guide: `qah_plugin_state/protonation_lab_rdkit_injection.md`.
+Choose the backend in **Protonation → Experimental QM → Backend**. Packages are
+unpacked under `%USERPROFILE%\QAH\plugins\vendor\<target>\` and added to `sys.path`
+at startup — no QAH rebuild. The **Help** tab repeats these steps; the plugin
+degrades gracefully when a backend is absent (the QM button explains how to
+inject it). Full guide: `qah_plugin_state/protonation_lab_rdkit_injection.md`.
 
 
 ## Use
@@ -107,7 +112,8 @@ HELIX/SHEET-record fallback; the pKa core is unchanged. v0.5.0 adds a progress
 bar, fast KD-tree bond perception for large proteins, metalloprotein-safe RDKit
 atom handling (element casing), and optional experimental pydft QM hints
 (Mulliken/HOMO-LUMO/electrophilicity) for residue model compounds; the pKa core
-is unchanged.
+is unchanged. v0.6.0 adds selectable pure-Python QM backends (pydft verified,
+PySCF with ddPCM/ECP, TBMaLT DFTB scaffold) injected via Wheel Plugin Manager.
 
 ## License
 

@@ -1,9 +1,9 @@
 {
   "name": "Protonation Lab",
   "id": "protonation_lab",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "author": "Acxel Orozco",
-  "description": "Structure-based pH-dependent protonation and pKa analysis for proteins and metalloproteins with residue templates, solvent-accessible burial, screened continuum electrostatics, mean-field titration, Monte Carlo microstates and protonated-coordinate/CSV/JSON export. RDKit-enhanced stick/ball-and-stick 3D, non-blocking cartoon (helix/sheet/loop) via MDAnalysis DSSP, and optional experimental pydft QM hints (Mulliken/HOMO-LUMO/electrophilicity).",
+  "description": "Structure-based pH-dependent protonation and pKa analysis for proteins and metalloproteins with residue templates, solvent-accessible burial, screened continuum electrostatics, mean-field titration, Monte Carlo microstates and protonated-coordinate/CSV/JSON export. RDKit stick/ball-and-stick 3D, non-blocking cartoon (helix/sheet/loop) via MDAnalysis DSSP, and an optional experimental QM hybrid with selectable pure-Python backends (pydft, PySCF, TBMaLT) for electron descriptors.",
   "type": "python",
   "category": "analysis",
   "main": "__init__.py",
