@@ -1,0 +1,42 @@
+name: migrate-release-assets
+
+# Moves already-published large payloads from Git blobs to Release assets.
+# Runs on a GitHub runner so the uploads do not depend on the maintainer's
+# connection, then proposes the catalog change as a pull request.
+
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: "Plugin id to migrate (empty = every plugin)"
+        required: false
+        default: "adobmd_gui"
+      threshold_mb:
+        description: "Only payloads larger than this many MiB"
+        required: false
+        default: "4"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: migrate-release-assets
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the catalog and the archives
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Move payloads to Release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLUGIN: ${{ inputs.plugin }}
+          THRESHOLD_MB: ${{ inputs.threshold_mb }}
+        run: python3 scripts/migrate_release_assets.py
