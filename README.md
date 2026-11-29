@@ -37,7 +37,7 @@ plugins/
     manifest.json                       canonical manifest
     README.md                           optional description
     <version>/
-      <id>-<version>.qplugin.zip        plugin archive
+      <id>-<version>.qplugin.zip        plugin archive (small plugins only)
 themes/<id>/...                         theme assets
 addons/<id>/...                         Sentinel addon assets
 .github/
@@ -46,9 +46,17 @@ addons/<id>/...                         Sentinel addon assets
   workflows/validate-marketplace.yml    CI for every PR
 ```
 
-`index.json` version entries contain the ZIP `path`, `sha256`, `size`,
-`changelog` and `published` timestamp. Installs verify the SHA256 and reject
-unsafe archives.
+`index.json` version entries contain the ZIP `path` (small payloads) or its
+`url` (large payloads), plus `sha256`, `size`, `changelog` and `published`.
+Installs verify the size and SHA256 and reject unsafe archives.
+
+**Large payloads go to Releases.** A payload above 4 MiB is uploaded to a
+GitHub Release (`<id>-v<version>`) and the catalog entry carries its `url`
+instead of a `path`. A Git blob is permanent, so ten 58 MB builds of one plugin
+would add ~560 MiB to every clone; a Release asset can be replaced or deleted.
+The `publish` CLI uses this automatically (`--assets auto|release|git`,
+`--asset-threshold-mb`), and `migrate-assets` moves already-published archives
+out of the tree.
 
 ## Contributing plugins
 

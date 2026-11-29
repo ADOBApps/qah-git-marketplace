@@ -253,8 +253,21 @@ def main() -> int:
                 elif sha256(path) != expected_hash:
                     error(f"{plugin_id} {version}: sha256 mismatch")
                 check_zip(plugin_id, version, path)
-            elif not url.startswith("https://"):
-                error(f"{plugin_id} {version}: url must use https")
+            else:
+                if not url.startswith("https://"):
+                    error(f"{plugin_id} {version}: url must use https")
+                expected_hash = str(version_entry.get("sha256") or "").lower()
+                if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
+                    error(f"{plugin_id} {version}: external url needs a sha256")
+                expected_size = version_entry.get("size")
+                try:
+                    size_value = int(expected_size)
+                except (TypeError, ValueError):
+                    size_value = 0
+                if size_value <= 0:
+                    error(f"{plugin_id} {version}: external url needs a size")
+                elif size_value > 2 * 1024 * 1024 * 1024:
+                    error(f"{plugin_id} {version}: payload above the 2 GiB limit")
 
             if not version_entry.get("yanked"):
                 usable.append(version_entry)

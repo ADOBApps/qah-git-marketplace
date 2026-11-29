@@ -62,7 +62,9 @@ py -3 $cli --repo YOUR_USER/qah-git-marketplace --branch master `
 
 This writes `index.json`, `plugins/<id>/manifest.json`, the optional README and
 the ZIP to **your fork** in one commit. It does not touch the upstream
-repository.
+repository. Payloads larger than 4 MiB are uploaded to a Release of the target
+repository instead (`--assets auto`, the default); use `--assets git` only for
+small archives, and `migrate-assets --dry-run` to inspect what would move.
 
 ### GUI settings
 
@@ -79,7 +81,7 @@ CI runs `.github/validate_marketplace.py`, which checks:
 
 - valid `index.json` and schema,
 - unique plugin ids/versions,
-- ZIP exists, size and SHA256 match,
+- ZIP exists (or its Release URL is https), size and SHA256 match,
 - `manifest.json` at the ZIP root with matching `id` and `version`,
 - no unsafe paths,
 - the catalog's `version` is the highest non-yanked version.
