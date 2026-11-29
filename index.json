@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-11-29T03:19:03Z",
+  "updated": "2026-11-29T13:31:00Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -146,7 +146,7 @@
           "yanked": false
         }
       ],
-      "version": "1.10.5"
+      "version": "1.10.6"
     },
     {
       "id": "git_plugin_marketplace",
