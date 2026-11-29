@@ -11,6 +11,14 @@ plugin ZIPs live in a Git repository (GitHub) instead of Firebase.
 - One Git commit per publish/delete, so the history is the audit log
 - Linux / macOS / Windows
 
+## 1.3.1
+
+- Release-asset uploads now use a 900 s socket timeout (a 60 MB body on a slow
+  link used to abort with ``The write operation timed out``) and retry up to
+  three times; a partial asset left by a failed attempt is deleted first.
+- Nothing else changed; 1.3.0 users should update before publishing a large
+  plugin.
+
 ## 1.3.0
 
 - **Big plugins no longer live in Git.** A payload larger than 4 MiB (plugins,
