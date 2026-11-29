@@ -2,13 +2,13 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-11-27T00:49:41Z",
+  "updated": "2026-11-29T03:19:03Z",
   "plugins": [
     {
       "id": "adobmd_gui",
       "name": "ADOBMD GUI",
       "author": "Acxel Orozco",
-      "description": "Complete Graphic User Interface for Advanced Development of Binary Molecular Dynamics: 3D visualizer for ADOBMD data, molecule converter (CIF/PDB/SDF/XYZ), and importers for OpenKIM archives, VASP (POSCAR/OUTCAR), Quantum ESPRESSO (pw.x) and ORCA (Hessian + MBIS/CHELPG -> molecule force field).",
+      "description": "Complete Graphic User Interface for ADOBMD: visualizer, converter, importers (OpenKIM, VASP, Quantum ESPRESSO, ORCA, AMBER/PDB) and adsorption-energy calculator. Bundles the generic molff (molecule) and periodic_ff (Ewald/slab) plugins.",
       "category": "tools",
       "type": "python",
       "dependencies": [
@@ -133,6 +133,16 @@
           "size": 58662288,
           "changelog": "1.10.5: MD engine loads inside the Flatpak sandbox (bundled BLAS/LuaJIT dependencies are preloaded instead of relying on $ORIGIN); libadobmd updated to v11.7.",
           "published": "2026-11-17T20:30:00Z",
+          "yanked": false
+        },
+        {
+          "version": "1.10.6",
+          "path": "plugins/adobmd_gui/1.10.6/adobmd_gui-1.10.6.qplugin.zip",
+          "url": "",
+          "sha256": "bc4938fee28da6fd1287306b6f5afa0316ec59972babac8de3ef333138917bc9",
+          "size": 58465610,
+          "changelog": "1.10.6: add AMBER (PDB) importer - TIP3P water + monatomic ions exported as molff params/.ff/.data/.conf; validated end-to-end (pure-Python vs bundled molff.dll energy match to 1e-6).",
+          "published": "2026-11-28T03:13:33Z",
           "yanked": false
         }
       ],
@@ -1098,7 +1108,7 @@
       "id": "qah_ws_server",
       "name": "QAH WS Server",
       "author": "Acxel Orozco",
-      "description": "Encrypted WSS remote command console for QAH: paired clients run commands and receive streamed stdout/stderr, with a configurable timed (1\u20131440 min) or password-protected permanent auto-approve. Includes a headless server CLI for Linux and AI-to-AI use.",
+      "description": "Encrypted WSS remote command console for QAH: paired clients run commands and receive streamed stdout/stderr, with a configurable timed (1–1440 min) or password-protected permanent auto-approve. Includes a headless server CLI for Linux and AI-to-AI use.",
       "category": "tools",
       "type": "python",
       "dependencies": [],
