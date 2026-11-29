@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-11-29T13:31:00Z",
+  "updated": "2026-11-29T13:44:20Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -138,7 +138,7 @@
         {
           "version": "1.10.6",
           "path": "plugins/adobmd_gui/1.10.6/adobmd_gui-1.10.6.qplugin.zip",
-          "url": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.6/adobmd_gui-1.10.6.qplugin.zip",
           "sha256": "bc4938fee28da6fd1287306b6f5afa0316ec59972babac8de3ef333138917bc9",
           "size": 58465610,
           "changelog": "1.10.6: add AMBER (PDB) importer - TIP3P water + monatomic ions exported as molff params/.ff/.data/.conf; validated end-to-end (pure-Python vs bundled molff.dll energy match to 1e-6).",
