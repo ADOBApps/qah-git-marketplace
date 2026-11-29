@@ -11,6 +11,24 @@ plugin ZIPs live in a Git repository (GitHub) instead of Firebase.
 - One Git commit per publish/delete, so the history is the audit log
 - Linux / macOS / Windows
 
+## 1.3.0
+
+- **Big plugins no longer live in Git.** A payload larger than 4 MiB (plugins,
+  themes and Sentinel addons) is uploaded to a **GitHub Release** and the
+  catalog entry carries `url`, `sha256` and `size`; only the index, manifest
+  and README stay in the repository. Smaller payloads still go to Git, so old
+  catalogs keep working.
+- New `--assets auto|release|git` and `--asset-threshold-mb` options on
+  `publish`; the GUI keeps the safe `auto` default.
+- New `migrate-assets` command (with `--dry-run` and `--source-dir`) moves
+  already-published archives out of the tree and rewrites the catalog.
+- Downloads of external payloads are **streamed to disk** with byte progress,
+  a size check, a 2 GiB cap and SHA-256 verification before anything is
+  unpacked.
+- Rationale: `adobmd_gui` reached 58 MB per version and ten versions put
+  ~560 MiB of archives in the repository; a Git blob is permanent, a Release
+  asset is not.
+
 ## 1.2.2
 
 - Addon install and publish now reject an unsupported `api_version` and unknown
