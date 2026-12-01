@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T14:02:28Z",
+  "updated": "2026-12-01T14:09:46Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -208,9 +208,19 @@
           "changelog": "1.10.13: every importer tab is scrollable (BaseImporterWidget wraps its page in a QScrollArea), labels wrap and fields grow so the pages fit small windows - verified at 320x240 with no horizontal scrollbar.",
           "published": "2026-12-01T14:02:28Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.14",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.14/adobmd_gui-1.10.14.qplugin.zip",
+          "sha256": "118c52150f3219883d752d51ed43716c38a5c5c08e5e8166b731008b06c021f3",
+          "size": 59623708,
+          "changelog": "1.10.14: scrollbars everywhere - a ScrollTabWidget wraps every page of the six top-level tabs and of the converter/viewer/Schlegel/editor inner tabs, while widget()/currentWidget()/indexOf() keep returning the real page so existing code is unaffected. Importer pages (already scrollable) are not wrapped twice.",
+          "published": "2026-12-01T14:09:46Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.13"
+      "version": "1.10.14"
     },
     {
       "id": "git_plugin_marketplace",
