@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T14:45:41Z",
+  "updated": "2026-12-01T15:00:50Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -238,9 +238,19 @@
           "changelog": "1.10.16: command-line front end (importers/adobmd_ff_cli.py: protein, site-extract, cluster, frcmod), per-residue charge renormalisation after the QM site merge, and an AMBER frcmod writer for the tleap route (metal/ligand bond and angle terms, MASS and NONB).",
           "published": "2026-12-01T14:45:41Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.17",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.17/adobmd_gui-1.10.17.qplugin.zip",
+          "sha256": "1aa8050c02dda8da3165e614af0fa6d57254ebe421be034d98070190a4dfd0a2",
+          "size": 59639089,
+          "changelog": "1.10.17: metal coordination fixes found while executing the 6F5K Cu workflow - covalent radii for Cu/Fe/Mn/Co/Ni (the ORCA importer never bonded Cu-N), masses for the same metals (a short element column turned copper into carbon), metal names recognised in the site PDB, and charge renormalisation no longer neutralises the ion itself.",
+          "published": "2026-12-01T15:00:50Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.16"
+      "version": "1.10.17"
     },
     {
       "id": "git_plugin_marketplace",
