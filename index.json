@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T15:00:50Z",
+  "updated": "2026-12-01T15:19:56Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -248,9 +248,19 @@
           "changelog": "1.10.17: metal coordination fixes found while executing the 6F5K Cu workflow - covalent radii for Cu/Fe/Mn/Co/Ni (the ORCA importer never bonded Cu-N), masses for the same metals (a short element column turned copper into carbon), metal names recognised in the site PDB, and charge renormalisation no longer neutralises the ion itself.",
           "published": "2026-12-01T15:00:50Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.18",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.18/adobmd_gui-1.10.18.qplugin.zip",
+          "sha256": "44893f18392596ec37d712bc41bde27129093246d2884d1105d75fca68edef70",
+          "size": 59639347,
+          "changelog": "1.10.18: the exporter now copies the plugin binary next to the .ff itself, so command-line exports (adobmd_ff_cli.py) are self-contained; previously only the GUI made that copy and the CLI left a .ff pointing at a missing molff.so. The CLI report also lists the plugin file.",
+          "published": "2026-12-01T15:19:56Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.17"
+      "version": "1.10.18"
     },
     {
       "id": "git_plugin_marketplace",
