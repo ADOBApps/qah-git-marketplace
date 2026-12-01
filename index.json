@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T13:34:10Z",
+  "updated": "2026-12-01T13:47:44Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -188,9 +188,19 @@
           "changelog": "1.10.11: fixes from the 6F5K laccase (9558 atoms) - export 48.9 s -> 3.4 s (the exclusion set was rebuilt inside a 30000-element comprehension), hybrid GAFF2 typing for glycans/ligands/Cu instead of empty types, HIS resolved to HID/HIE/HIP from its hydrogens, generic torsion fallbacks so every four-atom path gets a term, and unmatched residues plus fallback counts reported in the preview.",
           "published": "2026-12-01T13:34:10Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.12",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.12/adobmd_gui-1.10.12.qplugin.zip",
+          "sha256": "7221ce774ee90723d523b122f285243971df2a7588e1d5db543dcbf433aa0ef0",
+          "size": 59616977,
+          "changelog": "1.10.12: crystal-structure repair for 6F5K - TIP3P hydrogens are placed on oxygen-only waters (526 waters were contributing -0.834 each), SG-SG contacts within 2.15 A select the CYX disulfide template (3 disulfides), and residues whose template atoms are missing from the PDB are reported in the preview so a non-integral charge is explained.",
+          "published": "2026-12-01T13:47:44Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.11"
+      "version": "1.10.12"
     },
     {
       "id": "git_plugin_marketplace",
