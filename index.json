@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T04:33:48Z",
+  "updated": "2026-12-01T04:44:08Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -148,9 +148,19 @@
           "changelog": "1.10.7: the AMBER/PDB importer now writes bonded terms - harmonic bonds and angles, periodic torsions and impropers, 1-4 scaling 5/6 and 1/2. Three selectable sources: GAFF2 (any molecule), AMBER ff14SB residue templates, or an existing prmtop. Parameters ship with the plugin (gaff2.dat, parm10.dat + frcmod.ff14SB, amino12 templates); no external tools. molff rebuilt with periodic torsions.",
           "published": "2026-12-01T04:33:48Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.8",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.8/adobmd_gui-1.10.8.qplugin.zip",
+          "sha256": "79b1cf0f883022577e9c1543da513794ff4dbf3ddfb1070651caa085dd3c7ff6",
+          "size": 58686717,
+          "changelog": "1.10.8: Plugin name/path fields made read-only (the bundled molff binary cannot be renamed); the exporter now verifies that .params, .ff, .data and .conf were written and fails loudly if one is missing.",
+          "published": "2026-12-01T04:44:08Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.7"
+      "version": "1.10.8"
     },
     {
       "id": "git_plugin_marketplace",
