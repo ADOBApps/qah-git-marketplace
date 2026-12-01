@@ -2,13 +2,13 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-11-29T14:21:29Z",
+  "updated": "2026-12-01T04:33:48Z",
   "plugins": [
     {
       "id": "adobmd_gui",
       "name": "ADOBMD GUI",
       "author": "Acxel Orozco",
-      "description": "Complete Graphic User Interface for ADOBMD: visualizer, converter, importers (OpenKIM, VASP, Quantum ESPRESSO, ORCA, AMBER/PDB) and adsorption-energy calculator. Bundles the generic molff (molecule) and periodic_ff (Ewald/slab) plugins.",
+      "description": "Complete Graphic User Interface for ADOBMD: visualizer, converter, importers (OpenKIM, VASP, Quantum ESPRESSO, ORCA, AMBER/PDB) and adsorption-energy calculator. The AMBER importer writes bonds, angles, periodic torsions and impropers from GAFF2, ff14SB residue templates or an existing prmtop. Bundles molff/periodic_ff.",
       "category": "tools",
       "type": "python",
       "dependencies": [
@@ -16,19 +16,13 @@
         "matplotlib",
         "pandas",
         "sklearn",
-        "scipy"
+        "scipy",
+        "ctypes",
+        "platform"
       ],
-      "requires_qah": "2.0.8",
+      "requires_qah": "",
       "homepage": "",
-      "tags": [
-        "md",
-        "adobmd",
-        "visualizer",
-        "kim",
-        "vasp",
-        "qe",
-        "orca"
-      ],
+      "tags": [],
       "price": 0.0,
       "currency": "USD",
       "price_model": "free",
@@ -144,9 +138,19 @@
           "changelog": "1.10.6: add AMBER (PDB) importer - TIP3P water + monatomic ions exported as molff params/.ff/.data/.conf; validated end-to-end (pure-Python vs bundled molff.dll energy match to 1e-6).",
           "published": "2026-11-28T03:13:33Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.7",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.7/adobmd_gui-1.10.7.qplugin.zip",
+          "sha256": "a38c6a645fec1cec5e37c63edf35b8e2f64c6ae48e269571ae08e011c7e47a63",
+          "size": 58686431,
+          "changelog": "1.10.7: the AMBER/PDB importer now writes bonded terms - harmonic bonds and angles, periodic torsions and impropers, 1-4 scaling 5/6 and 1/2. Three selectable sources: GAFF2 (any molecule), AMBER ff14SB residue templates, or an existing prmtop. Parameters ship with the plugin (gaff2.dat, parm10.dat + frcmod.ff14SB, amino12 templates); no external tools. molff rebuilt with periodic torsions.",
+          "published": "2026-12-01T04:33:48Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.6"
+      "version": "1.10.7"
     },
     {
       "id": "git_plugin_marketplace",
