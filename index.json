@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T14:09:46Z",
+  "updated": "2026-12-01T14:19:13Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -218,9 +218,19 @@
           "changelog": "1.10.14: scrollbars everywhere - a ScrollTabWidget wraps every page of the six top-level tabs and of the converter/viewer/Schlegel/editor inner tabs, while widget()/currentWidget()/indexOf() keep returning the real page so existing code is unaffected. Importer pages (already scrollable) are not wrapped twice.",
           "published": "2026-12-01T14:09:46Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.15",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.15/adobmd_gui-1.10.15.qplugin.zip",
+          "sha256": "e46ee115ae9cf1425bb45f4c09019e10b6af6900e460712a2a34123830e9726b",
+          "size": 59631224,
+          "changelog": "1.10.15: QM site merge - a cluster fitted by the ORCA importer (harmonic bonds/angles/torsions + MBIS charges) can be merged into the AMBER export. Cluster atoms map to protein atoms by residue/name; protein terms involving the metal are removed, the QM metal-ligand terms and charges are inserted, LJ is taken from the site file when present, and exclusions/1-4 are rebuilt. Two new fields in the AMBER tab; the log reports the merge counts.",
+          "published": "2026-12-01T14:19:13Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.14"
+      "version": "1.10.15"
     },
     {
       "id": "git_plugin_marketplace",
