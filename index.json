@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T04:44:08Z",
+  "updated": "2026-12-01T11:35:46Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -158,9 +158,19 @@
           "changelog": "1.10.8: Plugin name/path fields made read-only (the bundled molff binary cannot be renamed); the exporter now verifies that .params, .ff, .data and .conf were written and fails loudly if one is missing.",
           "published": "2026-12-01T04:44:08Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.9",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.9/adobmd_gui-1.10.9.qplugin.zip",
+          "sha256": "20d0daf7da60619fa8dac20f8fd4a78669772ef6632629bbe21ad07722530da4",
+          "size": 58688723,
+          "changelog": "1.10.9: the AMBER export runs in a worker thread with a progress bar and a Cancel button, so QAH no longer freezes; bond perception uses a cell list (O(N), 6000 atoms in ~0.3 s); the .ff routes one line per type pair instead of per atom pair (900-atom .ff: 13.4 MB -> 50 KB); the user manual, software paper and ALL guide ship in docs/.",
+          "published": "2026-12-01T11:35:46Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.8"
+      "version": "1.10.9"
     },
     {
       "id": "git_plugin_marketplace",
