@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T14:19:13Z",
+  "updated": "2026-12-01T14:45:41Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -228,9 +228,19 @@
           "changelog": "1.10.15: QM site merge - a cluster fitted by the ORCA importer (harmonic bonds/angles/torsions + MBIS charges) can be merged into the AMBER export. Cluster atoms map to protein atoms by residue/name; protein terms involving the metal are removed, the QM metal-ligand terms and charges are inserted, LJ is taken from the site file when present, and exclusions/1-4 are rebuilt. Two new fields in the AMBER tab; the log reports the merge counts.",
           "published": "2026-12-01T14:19:13Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.16",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.16/adobmd_gui-1.10.16.qplugin.zip",
+          "sha256": "6fb94beaabe219f2ce80460127e8f42c9dbb77e9f73d6cbf5486a6c5404981c5",
+          "size": 59638939,
+          "changelog": "1.10.16: command-line front end (importers/adobmd_ff_cli.py: protein, site-extract, cluster, frcmod), per-residue charge renormalisation after the QM site merge, and an AMBER frcmod writer for the tleap route (metal/ligand bond and angle terms, MASS and NONB).",
+          "published": "2026-12-01T14:45:41Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.15"
+      "version": "1.10.16"
     },
     {
       "id": "git_plugin_marketplace",
