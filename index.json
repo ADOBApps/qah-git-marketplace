@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T11:42:10Z",
+  "updated": "2026-12-01T13:34:10Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -178,9 +178,19 @@
           "changelog": "1.10.10: packaging only - the documentation folder is now 'documentation/' because the publisher excludes 'docs/' directories, so the manual, paper and ALL guide (LaTeX + PDF) actually ship inside the plugin archive.",
           "published": "2026-12-01T11:42:10Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.11",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.11/adobmd_gui-1.10.11.qplugin.zip",
+          "sha256": "7cb2d1037c5bb66986315cc31ebc3d962dfe9124f455e89b6281c26522e410bd",
+          "size": 59618080,
+          "changelog": "1.10.11: fixes from the 6F5K laccase (9558 atoms) - export 48.9 s -> 3.4 s (the exclusion set was rebuilt inside a 30000-element comprehension), hybrid GAFF2 typing for glycans/ligands/Cu instead of empty types, HIS resolved to HID/HIE/HIP from its hydrogens, generic torsion fallbacks so every four-atom path gets a term, and unmatched residues plus fallback counts reported in the preview.",
+          "published": "2026-12-01T13:34:10Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.10"
+      "version": "1.10.11"
     },
     {
       "id": "git_plugin_marketplace",
