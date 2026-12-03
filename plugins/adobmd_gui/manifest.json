@@ -1,7 +1,7 @@
 {
   "name": "ADOBMD GUI",
   "id": "adobmd_gui",
-  "version": "1.10.33",
+  "version": "1.10.34",
   "author": "Acxel Orozco",
   "description": "Complete Graphic User Interface for ADOBMD: visualizer, converter, importers (OpenKIM, VASP, Quantum ESPRESSO, ORCA, AMBER/PDB) and adsorption-energy calculator. The AMBER importer writes bonds, angles, periodic torsions and impropers from GAFF2, ff14SB residue templates or an existing prmtop. Bundles molff/periodic_ff.",
   "type": "python",
