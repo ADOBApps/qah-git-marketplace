@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T06:10:40Z",
+  "updated": "2026-12-03T10:09:17Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -338,9 +338,19 @@
           "changelog": "1.10.27: create the dataset's parent directory. The Build dataset output path may point into a directory that does not exist yet; Dataset.to_npz now creates it instead of failing with 'No such file or directory'. Verified end to end on a real VASP OUTCAR: 120 structures -> train 3 epochs -> ONNX parity 7.2e-7 -> packaged run directory.",
           "published": "2026-12-03T06:10:40Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.28",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.28/adobmd_gui-1.10.28.qplugin.zip",
+          "sha256": "d4deb928d63e5580090eb958b2c7595e3165f21e73317f7c314178ddbf91566f",
+          "size": 76151732,
+          "changelog": "1.10.28: finish the xTB and QE readers instead of dropping them. xTB writes 'gradient' (not 'grad') from --opt/--grad, with geometry in bohr and the gradient from the same cycle; the reader uses it and falls back to xtbopt.xyz + <stem>.engrad (water: O-H 0.9578 A, max F 0.23 eV/A). QE ATOMIC_POSITIONS (crystal) is now converted through the 'crystal axes' cell (hand check diff 0.0 A) rather than being rejected. All seven readers re-verified: ORCA 1, VASP 120, QE 100, NWChem 15, CP2K 29, xTB 1.",
+          "published": "2026-12-03T10:09:17Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.27"
+      "version": "1.10.28"
     },
     {
       "id": "git_plugin_marketplace",
