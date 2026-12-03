@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T12:57:42Z",
+  "updated": "2026-12-03T14:40:11Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -368,9 +368,19 @@
           "changelog": "1.10.30: tab order follows the workflow. Editor, Molecule to ADOBMD Data, ADOBMD Data, Viewer, Importers, ML potential, MD Simulation. The manual's tab map and the typical-session paragraph are redrawn to match (seven tabs). No behaviour change.",
           "published": "2026-12-03T12:57:42Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.31",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.31/adobmd_gui-1.10.31.qplugin.zip",
+          "sha256": "cbbe2ece1a995f4fa58afb9ab964890c390714a3b6b49a07f2b51dbfb931d72d",
+          "size": 83920239,
+          "changelog": "1.10.31: train on absolute DFT datasets. The trainer now fits a per-element reference by least squares and carries it inside the model, so the network learns the residual instead of a -2000 eV constant; the reference is exported in the ONNX graph and does not touch the forces. On the water example (14 ORCA points): 300 epochs went from 581 eV/atom to 0.14, and 3000 epochs reach 0.004 eV/atom, 0.086 eV/A. The LJ acceptance gate is unchanged (E 0.00653, F 0.05729, parity 3.6e-7). A worked example with inputs, outputs, topology and instructions ships outside the plugin under ADOBMD/GUI/'ML potential'.",
+          "published": "2026-12-03T14:40:11Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.30"
+      "version": "1.10.31"
     },
     {
       "id": "git_plugin_marketplace",
