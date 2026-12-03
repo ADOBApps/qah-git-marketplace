@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T19:19:07Z",
+  "updated": "2026-12-03T22:16:38Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -418,9 +418,19 @@
           "changelog": "1.10.35: fixes the crash when exporting ONNX from the GUI. The core dump showed onnx aborting with two libgcc_s in the process: the ADOBMD engine bridge preloaded its bundled libgcc_s and libgomp on top of the ones QAH already has, which breaks C++ exception unwinding. The preload now prefers the process/system copy and only falls back to the bundled file. Bisect: full preload aborts, without libgcc or without libgomp the export works. Also fixes dynamic_n reporting (torch 2.9 names the axis s53, so a dynamic model was reported as static). Verified in QAH 2.0.9: train and export in the GUI worker, parity 1.5e-7, no crash.",
           "published": "2026-12-03T19:19:07Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.36",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.36/adobmd_gui-1.10.36.qplugin.zip",
+          "sha256": "25355f7db2195bb7938c33d80d91e5ffad066a532a7afda18805f6146574768d",
+          "size": 83925756,
+          "changelog": "1.10.36: fixes found by inspecting the water test run. The exported model was an Ar/LJ model (LJ test set) while the topology was H/O; the GUI now refuses a model whose element set does not match the topology. The <Plugins> library path is now relative, because the engine splits that line on whitespace and the space in 'ML potential' truncated the absolute path (the plugin silently fell back to LJ, whose UFF core at the 0.957 A O-H bond produced 22,000 K). The LJ test dataset no longer overwrites the selected dataset, CUSTOM is available in the MD tab, and the ONNX parity probe uses the model's element instead of Ar.",
+          "published": "2026-12-03T22:16:38Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.35"
+      "version": "1.10.36"
     },
     {
       "id": "git_plugin_marketplace",
