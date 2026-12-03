@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T15:04:29Z",
+  "updated": "2026-12-03T15:19:47Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -388,9 +388,19 @@
           "changelog": "1.10.32: the Build dataset input accepts a folder. It only offered a file picker, so an ORCA/VASP/QE/CP2K scan could not be selected as a whole - the normal case, and the one the shipped water example uses. The row now has File... and Folder... buttons. Verified: orca_water -> 14 structures, a single .out -> 1 structure.",
           "published": "2026-12-03T15:04:29Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.33",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.33/adobmd_gui-1.10.33.qplugin.zip",
+          "sha256": "fc0e13821a80da0fcdedcab85d0128920f3d364f6cd12ce5ee9c3c14b2a49267",
+          "size": 83921812,
+          "changelog": "1.10.33: the dataset output can be a folder. The output row only offered a save-file dialog; it now mirrors the input with Save as... (name the .npz) and Folder... (pick a directory and the plugin derives <input>.npz: the scan folder name or the file stem). An empty field is filled the same way when Convert starts, next to the scan rather than inside it. Verified: orca_water -> ML potential/orca_water.npz (14 structures); a single .out -> stretch_1.00.npz.",
+          "published": "2026-12-03T15:19:47Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.32"
+      "version": "1.10.33"
     },
     {
       "id": "git_plugin_marketplace",
