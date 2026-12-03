@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T05:03:15Z",
+  "updated": "2026-12-03T05:09:23Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -318,9 +318,19 @@
           "changelog": "1.10.24: documentation - the manual, paper and ALL guide now cover the ML potential path (training, ONNX export, the three export traps) and the gate result (E 0.00647 eV/atom, F 0.05725 eV/A, parity 2.5e-6). No code change.",
           "published": "2026-12-03T05:03:15Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.25",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.25/adobmd_gui-1.10.25.qplugin.zip",
+          "sha256": "ca5701d62b68f6bc7e3d9f85b1f448b7349beef753a02ff299e2a59044634f65",
+          "size": 76125403,
+          "changelog": "1.10.25: packaging - the development bridge was named _devctx, and the publisher only skips hidden entries, so it shipped inside 1.10.24. It is now .devctx (hidden) and excluded from the archive; the 1.10.24 entry is yanked.",
+          "published": "2026-12-03T05:09:23Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.24"
+      "version": "1.10.25"
     },
     {
       "id": "git_plugin_marketplace",
