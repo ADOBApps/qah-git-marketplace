@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T05:42:36Z",
+  "updated": "2026-12-03T06:10:40Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -328,9 +328,19 @@
           "changelog": "1.10.26: build the training dataset inside the plugin. The ML potential tab now has a 'Build dataset (.npz)' sub-tab that reads ORCA (.engrad), VASP (OUTCAR), Quantum ESPRESSO, xTB, XYZ, NWChem and CP2K (including *-pos-1.xyz trajectories), normalises to eV and Angstrom, prints the first energy and can fail on an expected value; the headless twin is ml_potential_cli.py convert. Readers are tested against real output: VASP 120 structures, QE 100, CP2K 29, NWChem 15.",
           "published": "2026-12-03T05:42:36Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.27",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.27/adobmd_gui-1.10.27.qplugin.zip",
+          "sha256": "d630617f64b2d2a829679995917a6320f41b384ae22924a5092bd620f03a5206",
+          "size": 76150304,
+          "changelog": "1.10.27: create the dataset's parent directory. The Build dataset output path may point into a directory that does not exist yet; Dataset.to_npz now creates it instead of failing with 'No such file or directory'. Verified end to end on a real VASP OUTCAR: 120 structures -> train 3 epochs -> ONNX parity 7.2e-7 -> packaged run directory.",
+          "published": "2026-12-03T06:10:40Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.26"
+      "version": "1.10.27"
     },
     {
       "id": "git_plugin_marketplace",
