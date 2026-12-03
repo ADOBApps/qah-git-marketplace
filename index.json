@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T16:24:56Z",
+  "updated": "2026-12-03T19:19:07Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -408,9 +408,19 @@
           "changelog": "1.10.34: ONNX export works inside QAH's Flatpak via the Wheel Plugin Manager. The Flatpak has torch but no onnx/onnxscript, so export died with 'Module onnx is not installed!'. The exporter now finds the injected set in plugins/vendor/{onnx_export,adobmd_gui,global} and appends it only when the import fails; nothing is shipped, so the plugin stays at ~84 MB. Parity falls back to onnx.reference when onnxruntime is absent. Inject once: onnx onnxscript protobuf ml_dtypes onnx-ir packaging, target onnx_export, no deps. Measured in the Flatpak: dynamo, dynamic N, parity 1.7e-6.",
           "published": "2026-12-03T16:24:56Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.35",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.35/adobmd_gui-1.10.35.qplugin.zip",
+          "sha256": "56ef636ff7171726ca8e74df974581fed07715f5a857385ef965b186cd3e09a5",
+          "size": 83925210,
+          "changelog": "1.10.35: fixes the crash when exporting ONNX from the GUI. The core dump showed onnx aborting with two libgcc_s in the process: the ADOBMD engine bridge preloaded its bundled libgcc_s and libgomp on top of the ones QAH already has, which breaks C++ exception unwinding. The preload now prefers the process/system copy and only falls back to the bundled file. Bisect: full preload aborts, without libgcc or without libgomp the export works. Also fixes dynamic_n reporting (torch 2.9 names the axis s53, so a dynamic model was reported as static). Verified in QAH 2.0.9: train and export in the GUI worker, parity 1.5e-7, no crash.",
+          "published": "2026-12-03T19:19:07Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.34"
+      "version": "1.10.35"
     },
     {
       "id": "git_plugin_marketplace",
