@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T05:09:23Z",
+  "updated": "2026-12-03T05:10:44Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -307,16 +307,6 @@
           "size": 76114205,
           "changelog": "1.10.23: machine-learned potentials inside the plugin - a top-level ML potential tab trains a torch-native radial-descriptor MLP (energy + force loss via autograd, checkpoints, cancel), exports it to ONNX with a dynamic atom axis and packages the run directory; headless twin ml_potential_cli.py with dataset/train/export/validate/gate. Fixes found by the gate: cdist has no ONNX lowering, the legacy exporter bakes N, the force loss was a constant.",
           "published": "2026-12-03T04:46:08Z",
-          "yanked": false
-        },
-        {
-          "version": "1.10.24",
-          "path": "",
-          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.24/adobmd_gui-1.10.24.qplugin.zip",
-          "sha256": "1e83e3b3a154d49429aab39efd8ec90fc7995f2a0dd829e0c0cec9fc0b2ade8b",
-          "size": 76381027,
-          "changelog": "1.10.24: documentation - the manual, paper and ALL guide now cover the ML potential path (training, ONNX export, the three export traps) and the gate result (E 0.00647 eV/atom, F 0.05725 eV/A, parity 2.5e-6). No code change.",
-          "published": "2026-12-03T05:03:15Z",
           "yanked": false
         },
         {
