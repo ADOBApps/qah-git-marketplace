@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-01T15:19:56Z",
+  "updated": "2026-12-03T01:57:18Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -258,9 +258,19 @@
           "changelog": "1.10.18: the exporter now copies the plugin binary next to the .ff itself, so command-line exports (adobmd_ff_cli.py) are self-contained; previously only the GUI made that copy and the CLI left a .ff pointing at a missing molff.so. The CLI report also lists the plugin file.",
           "published": "2026-12-01T15:19:56Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.19",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.19/adobmd_gui-1.10.19.qplugin.zip",
+          "sha256": "aedb27882f2a8b43b621262764de9fb3831f7066b47c9158af2997027e8febaa",
+          "size": 62701993,
+          "changelog": "1.10.19: engine libraries refreshed to ADOBMD v11.11 (C-ABI 2.1) on both platforms, built with REAXFF_FULL=1 so the GUI gets QEq + ACKS2; the Windows DLL was rebuilt with mingw and reports v11.11; previous libraries kept under lib/*/old/ with their version notes.",
+          "published": "2026-12-03T01:57:18Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.18"
+      "version": "1.10.19"
     },
     {
       "id": "git_plugin_marketplace",
