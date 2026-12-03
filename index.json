@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T05:10:44Z",
+  "updated": "2026-12-03T05:42:36Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -318,9 +318,19 @@
           "changelog": "1.10.25: packaging - the development bridge was named _devctx, and the publisher only skips hidden entries, so it shipped inside 1.10.24. It is now .devctx (hidden) and excluded from the archive; the 1.10.24 entry is yanked.",
           "published": "2026-12-03T05:09:23Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.26",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.26/adobmd_gui-1.10.26.qplugin.zip",
+          "sha256": "ba1d3ec051ffb32dc4079f7d3630a0a3865985161ac3d7d2215c8de507807c49",
+          "size": 76150299,
+          "changelog": "1.10.26: build the training dataset inside the plugin. The ML potential tab now has a 'Build dataset (.npz)' sub-tab that reads ORCA (.engrad), VASP (OUTCAR), Quantum ESPRESSO, xTB, XYZ, NWChem and CP2K (including *-pos-1.xyz trajectories), normalises to eV and Angstrom, prints the first energy and can fail on an expected value; the headless twin is ml_potential_cli.py convert. Readers are tested against real output: VASP 120 structures, QE 100, CP2K 29, NWChem 15.",
+          "published": "2026-12-03T05:42:36Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.25"
+      "version": "1.10.26"
     },
     {
       "id": "git_plugin_marketplace",
