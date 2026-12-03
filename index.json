@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T02:23:36Z",
+  "updated": "2026-12-03T03:51:33Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -278,9 +278,19 @@
           "changelog": "1.10.20: synced with the rebuilt ADOBMD v11.11 artefacts (Linux 21:03, Windows 21:08) and exposed the new ReaxFF C API in the GUI: adobmd_set_allow_experimental, adobmd_set_reaxff_charge_model (auto/QEq/ACKS2) and adobmd_set_reaxff_analytic_forces, called before set_potential; the .conf keys allow_experimental, rf_charge_model and reaxff_analytic_forces are passed through. Verified: methane -20.080224 eV (QEq) and -20.004217 eV (ACKS2).",
           "published": "2026-12-03T02:23:36Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.21",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.21/adobmd_gui-1.10.21.qplugin.zip",
+          "sha256": "4b432385f3d0a6da309f79a1158ce53970d81059cfadd2dce09585ee706f45fa",
+          "size": 102424592,
+          "changelog": "1.10.21: ML potentials from ONNX - new ML (ONNX) importer tab plus the bundled onnx_ff plugin and a relocatable ONNX Runtime (rpath $ORIGIN). Model contract coords[N,4] -> energy[1] (+forces[N,3]). Fixed two SDK defects found through the host: the plugin returned eV where the ABI expects joules, and the documented <Plugins> line had name/library swapped. Verified end to end: harmonic trap 2.5 eV through the engine, forces to 1.2e-13 N.",
+          "published": "2026-12-03T03:51:33Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.20"
+      "version": "1.10.21"
     },
     {
       "id": "git_plugin_marketplace",
