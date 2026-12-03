@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T14:40:11Z",
+  "updated": "2026-12-03T15:04:29Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -378,9 +378,19 @@
           "changelog": "1.10.31: train on absolute DFT datasets. The trainer now fits a per-element reference by least squares and carries it inside the model, so the network learns the residual instead of a -2000 eV constant; the reference is exported in the ONNX graph and does not touch the forces. On the water example (14 ORCA points): 300 epochs went from 581 eV/atom to 0.14, and 3000 epochs reach 0.004 eV/atom, 0.086 eV/A. The LJ acceptance gate is unchanged (E 0.00653, F 0.05729, parity 3.6e-7). A worked example with inputs, outputs, topology and instructions ships outside the plugin under ADOBMD/GUI/'ML potential'.",
           "published": "2026-12-03T14:40:11Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.32",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.32/adobmd_gui-1.10.32.qplugin.zip",
+          "sha256": "5b9b730382a39795538603121af67333f0e8d2144a2a5247a0d1829acc774563",
+          "size": 83921087,
+          "changelog": "1.10.32: the Build dataset input accepts a folder. It only offered a file picker, so an ORCA/VASP/QE/CP2K scan could not be selected as a whole - the normal case, and the one the shipped water example uses. The row now has File... and Folder... buttons. Verified: orca_water -> 14 structures, a single .out -> 1 structure.",
+          "published": "2026-12-03T15:04:29Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.31"
+      "version": "1.10.32"
     },
     {
       "id": "git_plugin_marketplace",
