@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-03T12:40:21Z",
+  "updated": "2026-12-03T12:57:42Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -358,9 +358,19 @@
           "changelog": "1.10.29: Windows support for the ONNX plugin. The bundled onnx_ff plugin now ships onnx_ff.dll (mingw, static libgcc) and onnxruntime.dll 1.32.0; onnx_ff.c uses int64 tensor shapes and the wchar model path on the Windows API, and the optional session setters release their status. The exporter picks the binaries for the host platform (onnx_ff.so + libonnxruntime.so.1, or onnx_ff.dll + onnxruntime.dll) and names the same file in <Plugins>; the bridge preloads the bundled runtime on Windows because the loader does not search the plugin directory. Verified under Wine: 4.005441585e-19 J (2.5 eV), force error 1.16e-13 N, same as Linux. The ABI v2 header is vendored and build.sh reproduces the identical .so.",
           "published": "2026-12-03T12:40:21Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.30",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.30/adobmd_gui-1.10.30.qplugin.zip",
+          "sha256": "ade0eeda2c9254412083627bb9435b6debc3d85742d0d702470ee8a82d04edc0",
+          "size": 83918720,
+          "changelog": "1.10.30: tab order follows the workflow. Editor, Molecule to ADOBMD Data, ADOBMD Data, Viewer, Importers, ML potential, MD Simulation. The manual's tab map and the typical-session paragraph are redrawn to match (seven tabs). No behaviour change.",
+          "published": "2026-12-03T12:57:42Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.29"
+      "version": "1.10.30"
     },
     {
       "id": "git_plugin_marketplace",
