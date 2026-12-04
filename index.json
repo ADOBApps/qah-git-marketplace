@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-04T05:12:27Z",
+  "updated": "2026-12-04T05:24:37Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -458,9 +458,19 @@
           "changelog": "1.10.43: a message-passing model (3-body) selectable in Train & export. The radial descriptor cannot see the H-O-H angle; the new architecture does two rounds of h_i <- h_i + node(sum_j edge(r_ij) * h_j) with O(N^2) edge tensors (no N^3 triplets) and exports through the same dynamic-N ONNX contract. On 41 PySCF AIMD frames: 300 epochs radial MLP F 0.51 eV/A vs message passing F 0.32; 1500 epochs reaches F 0.0089. Also rolls up 1.10.39-42: train-time element check, LJ test button removed, residual-energy export (FD force error 0.127 -> 0.0007 eV/A), per-molecule unwrap in the plugin (fixes the 11 km/s crash), and the in-app PySCF AIMD dataset generator. Verified: residual export + 5000-step NVE run at -2039.86 eV, stable.",
           "published": "2026-12-04T05:12:27Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.44",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.44/adobmd_gui-1.10.44.qplugin.zip",
+          "sha256": "4e4ea852963681b423bc9ad33bbd6aaba2d0ee1af03ccf0649abea20e9003167",
+          "size": 85001035,
+          "changelog": "1.10.44: periodic cells end to end. The dataset can carry a cell (9 values, Angstrom); both models use minimum-image distances (orthorhombic) and the exporter writes a second ONNX input 'cell[9]'. The plugin detects it and feeds sys->cell (or the box diagonal), so no engine change is needed. The PySCF AIMD group has a 'Periodic box' field and the onnx_ff probe reads the .data box. Verified: MPNN trained with a 20 A cell, residual export with ['coords','cell'], 5000-step run at -2039.86 eV.",
+          "published": "2026-12-04T05:24:37Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.43"
+      "version": "1.10.44"
     },
     {
       "id": "git_plugin_marketplace",
