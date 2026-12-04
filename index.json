@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-04T02:05:14Z",
+  "updated": "2026-12-04T05:12:27Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -448,9 +448,19 @@
           "changelog": "1.10.38: removed the Generate LJ test dataset button from the ML potential tab. It wrote an argon dataset next to the real one and was easy to train on by mistake, producing an Ar model that cannot describe water. The LJ generator remains in the core for the acceptance gate (ml_potential_cli.py dataset/gate).",
           "published": "2026-12-04T02:05:14Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.43",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.43/adobmd_gui-1.10.43.qplugin.zip",
+          "sha256": "3aa8d0c4fd1c4427b82edbb8989984b853c757d2462f63ebb2bbbf56a41b84b0",
+          "size": 84998685,
+          "changelog": "1.10.43: a message-passing model (3-body) selectable in Train & export. The radial descriptor cannot see the H-O-H angle; the new architecture does two rounds of h_i <- h_i + node(sum_j edge(r_ij) * h_j) with O(N^2) edge tensors (no N^3 triplets) and exports through the same dynamic-N ONNX contract. On 41 PySCF AIMD frames: 300 epochs radial MLP F 0.51 eV/A vs message passing F 0.32; 1500 epochs reaches F 0.0089. Also rolls up 1.10.39-42: train-time element check, LJ test button removed, residual-energy export (FD force error 0.127 -> 0.0007 eV/A), per-molecule unwrap in the plugin (fixes the 11 km/s crash), and the in-app PySCF AIMD dataset generator. Verified: residual export + 5000-step NVE run at -2039.86 eV, stable.",
+          "published": "2026-12-04T05:12:27Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.38"
+      "version": "1.10.43"
     },
     {
       "id": "git_plugin_marketplace",
