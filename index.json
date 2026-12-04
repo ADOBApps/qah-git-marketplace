@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-04T14:13:17Z",
+  "updated": "2026-12-04T15:12:06Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -478,9 +478,19 @@
           "changelog": "1.10.45: the Molecule to ADOBMD Data converter puts the structure inside its box. set_box used the extent (max-min) and write placed the box at 0..L while keeping the original PDB coordinates; 6F5K spans -24..43 A in x, so 9010 of its 9558 atoms were outside the periodic cell. The writer now translates the atoms (a rigid shift, energy-neutral) to centre the structure in [0,L] with the requested padding. Verified on 6F5K: box 77.13 x 83.50 x 71.75 A, 0 atoms outside.",
           "published": "2026-12-04T14:13:17Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.46",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.46/adobmd_gui-1.10.46.qplugin.zip",
+          "sha256": "d753f06a77eb6354d2d61c5220fa9765028b3f731bd15cee5dd99b19d15076e6",
+          "size": 85005659,
+          "changelog": "1.10.46: masses and element labels in the converter. The PDB/CIF paths never passed a mass, so every type was 0.0; the writer now fills the standard atomic mass (case-insensitive, so CU and CA work) and the PDB reader applies the leading-space rule (' CA ' carbon, 'CA  ' calcium). The General tab has a Label/Element/Mass table: remap a label such as CA->Ca or CU->Cu, the mass follows the element and can be overridden. Verified on 6F5K: N 14.007, C 12.011, O 15.999, H 1.008, S 32.06, CA 40.078, CU 63.546.",
+          "published": "2026-12-04T15:12:06Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.45"
+      "version": "1.10.46"
     },
     {
       "id": "git_plugin_marketplace",
