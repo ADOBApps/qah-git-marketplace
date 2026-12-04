@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-04T01:15:43Z",
+  "updated": "2026-12-04T02:05:14Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -438,9 +438,19 @@
           "changelog": "1.10.37: the AMBER/6F5K run now gets real forces. The .ff wrote params='./6f5k.params'; the plugin opens that against the process CWD, so init failed and the engine ran with zero plugin energy (bonds stretched to 5 A at Epot=0). The exporter now writes absolute params and .conf paths and a bare library name. The engine also skipped plugin-managed pairs in ff_manager: molff returns bonded+nonbonded in one call, yet the engine stored N^2/2 = 56,280,745 pairs for 10,610 atoms. Rebuilt libadobmd.so (REAXFF_FULL=1) is included. Verified: molff gives -2347.54 eV for the 6F5K coordinates and the bridge builds 0 nonbonded pairs. Known limit: the plugin's Ewald costs ~71 s per energy for 10,610 solvated atoms, so long MD is not practical yet.",
           "published": "2026-12-04T01:15:43Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.38",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.38/adobmd_gui-1.10.38.qplugin.zip",
+          "sha256": "8ecb8f6a3957f69e0d3cb4a787c37722e7437d08f990d1f6d361b38b0bd8c688",
+          "size": 84919887,
+          "changelog": "1.10.38: removed the Generate LJ test dataset button from the ML potential tab. It wrote an argon dataset next to the real one and was easy to train on by mistake, producing an Ar model that cannot describe water. The LJ generator remains in the core for the acceptance gate (ml_potential_cli.py dataset/gate).",
+          "published": "2026-12-04T02:05:14Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.37"
+      "version": "1.10.38"
     },
     {
       "id": "git_plugin_marketplace",
