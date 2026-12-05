@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-04T17:33:10Z",
+  "updated": "2026-12-05T19:06:46Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -498,9 +498,19 @@
           "changelog": "1.10.47: Prepare system tab, altloc cleaning and O(N) bond perception. The 6F5K explosion was a preparation bug: the AMBER importer kept both alternate conformations (116 pairs 0.005-0.015 A apart), so the first step saw r^-12 forces of 1e13 kcal/mol. The importer, the converter and the new Prepare system tab now keep one altloc per atom (highest occupancy). The tab solvates a solute with TIP3P water and Na/Cl ions using a grid solvator with clash checks, and reports removed altlocs, water/ion counts and the box. The converter's bond perception now uses a cell list (6F5K 9442 atoms in 0.1 s). Verified: 9558 -> 9442 atoms, min pair 0.839 A; 13880 waters + 45 ion pairs in ~6 s.",
           "published": "2026-12-04T17:33:10Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.50",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.50/adobmd_gui-1.10.50.qplugin.zip",
+          "sha256": "169ab8b9bb6f2fa7370b581664cd97999ff5d3d4c38aa64a1815fc6df822d5b9",
+          "size": 88624076,
+          "changelog": "1.10.50: amberff-family importer. A new importer page runs the plugin repository's own preparers (amberff_prepare.py, amberff_metal_prepare.py) in-process, so a prmtop/inpcrd pair becomes a runnable case without re-typing AMBER. Three modes: amberff only; amberff + amberff-metal (two <Plugins> entries); amberff-hybrid (one binary, params=\"amberff;metal\"). A reuse switch upgrades an existing case; the original .ff is backed up and a two-plugin run restores the amberff library so a stale hybrid token does not silently boot amberff_hybrid.so. The sites template scans the .params for Cu/Zn/Fe and writes 0-based indices (verified against the 6F5K site file). Cases without a periodic box are flagged (the engine XYZ writer divides by the cell). Verified: 1L2Y 304 atoms amberff; 6F5K 10610 atoms hybrid, 20 steps under adobmd.x rc=0. Includes the engine lib syncs committed as 1.10.48/1.10.49.",
+          "published": "2026-12-05T19:06:46Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.47"
+      "version": "1.10.50"
     },
     {
       "id": "git_plugin_marketplace",
