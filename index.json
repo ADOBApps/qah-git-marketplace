@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-05T19:06:46Z",
+  "updated": "2026-12-06T17:35:41Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -2039,6 +2039,40 @@
         }
       ],
       "version": "1.2.2"
+    },
+    {
+      "id": "xtb_gui",
+      "name": "xTB GUI",
+      "author": "Acxel Orozco",
+      "description": "Run, monitor and analyse xTB calculations with molecular visualisation. Full xTB 6.7 command-line coverage: GFN0/1/2, GFN-FF, PTB, tblite, optimisation and Hessian levels, MD/meta-dynamics, ALPB/GBSA/COSMO/CPCM-X solvation, population/WBO/Molden/ESP/Raman/VIP/VEA/Fukui properties, restart/namespace/verbosity control and free-form flags. Parses real orbital levels, charges and bond orders from the output; bundles xTB 6.7.1 for Linux and Windows.",
+      "category": "tools",
+      "type": "python",
+      "dependencies": [
+        "numpy",
+        "matplotlib",
+        "ase"
+      ],
+      "requires_qah": "",
+      "homepage": "",
+      "tags": [],
+      "price": 0.0,
+      "currency": "USD",
+      "price_model": "free",
+      "license_type": "free",
+      "max_activations": 100,
+      "versions": [
+        {
+          "version": "1.2.0",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/xtb_gui-v1.2.0/xtb_gui-1.2.0.qplugin.zip",
+          "sha256": "9e63603f880f4b435068a4c2f4d0e8968a7e42d1a217725c527d7e18d6839b1a",
+          "size": 38929738,
+          "changelog": "1.2.0: first published release. Runs, monitors and analyses xTB calculations with the full 6.7 command-line surface: GFN0/1/2, GFN-FF, PTB and tblite; one-shot or level-controlled optimisation; Hessian, ohess, bhess; MD (NVT/NVE), MD-on-optimised, meta-dynamics, meta-opt, path and mode following; ALPB/GBSA/ddCOSMO/TM-COSMO/CPCM-X solvation; population, WBO, Molden, dipole, polarisability, ESP, STM, Raman, LMO, FOD, CEH, JSON and the GFN1 VIP/VEA/Fukui/electrophilicity analyses; threads, --parallel, namespace, xcontrol, restart/copy, verbosity, ceasefiles, strict and free-form flags. Fixed: Cancel now stops the process, extra flags are actually passed, the platform binary is used (Windows xtb.exe), and the QThread is torn down after every run. The Orbitals tab parses the real orbital table (6/6 levels on water, gap 14.65 eV) and labels the schematic when the table is absent. Bundles xTB 6.7.1 for Linux and Windows. 18 unit/smoke tests.",
+          "published": "2026-12-06T17:35:41Z",
+          "yanked": false
+        }
+      ],
+      "version": "1.2.0"
     }
   ],
   "themes": [

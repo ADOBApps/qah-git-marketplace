@@ -1,0 +1,39 @@
+{
+  "name": "xTB GUI",
+  "id": "xtb_gui",
+  "version": "1.2.0",
+  "author": "Acxel Orozco",
+  "description": "Run, monitor and analyse xTB calculations with molecular visualisation. Full xTB 6.7 command-line coverage: GFN0/1/2, GFN-FF, PTB, tblite, optimisation and Hessian levels, MD/meta-dynamics, ALPB/GBSA/COSMO/CPCM-X solvation, population/WBO/Molden/ESP/Raman/VIP/VEA/Fukui properties, restart/namespace/verbosity control and free-form flags. Parses real orbital levels, charges and bond orders from the output; bundles xTB 6.7.1 for Linux and Windows.",
+  "type": "python",
+  "category": "tools",
+  "main": "__init__.py",
+  "dependencies": [
+    "numpy",
+    "matplotlib",
+    "ase"
+  ],
+  "marketplace": {
+    "price": 0.0,
+    "currency": "USD",
+    "price_model": "free",
+    "payment_required": false
+  },
+  "license": {
+    "type": "free",
+    "max_activations": 100
+  },
+  "config": {
+    "default_method": "gfn2",
+    "default_accuracy": 1.0,
+    "default_charge": 0,
+    "default_uhf": 0,
+    "background_color": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "show_bonds": true,
+    "auto_analyze": true
+  },
+  "icon": "icon.png"
+}
