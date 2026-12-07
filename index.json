@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-06T17:35:41Z",
+  "updated": "2026-12-07T01:46:03Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -511,6 +511,38 @@
         }
       ],
       "version": "1.10.50"
+    },
+    {
+      "id": "binary_injector",
+      "name": "Binary Injector",
+      "author": "Acxel Orozco",
+      "description": "Find, verify, download, build and inject the binaries that other QAH plugins need after installation. Reads binary_manifest.json, reports missing/checksum/unsupported entries, downloads over HTTPS with a size cap and SHA-256 verification, builds from a source folder with a timeout and captured output, and injects atomically with path containment.",
+      "category": "tools",
+      "type": "python",
+      "dependencies": [
+        "requests"
+      ],
+      "requires_qah": "",
+      "homepage": "",
+      "tags": [],
+      "price": 0.0,
+      "currency": "USD",
+      "price_model": "free",
+      "license_type": "free",
+      "max_activations": 100,
+      "versions": [
+        {
+          "version": "1.2.0",
+          "path": "plugins/binary_injector/1.2.0/binary_injector-1.2.0.qplugin.zip",
+          "url": "",
+          "sha256": "f11393e52a1548dad547df1c2e21dfb38ce3c38448fb6e95c4559059351cce0f",
+          "size": 44325,
+          "changelog": "1.2.0: safe inject, working download and build. The 1.0.3 download/build managers were unreachable from the UI; they are now wired to Download and Build buttons with worker threads (double-click routes by source_type). Scans distinguish missing, checksum, unsupported and invalid entries, skip binaries declared for other platforms, and verify SHA-256 when present. Injection enforces path containment, writes through a temp file with an atomic replace, and deletes the file on a checksum mismatch. Downloads are HTTPS-only (HTTP needs an explicit opt-in), have a size cap, retry, cancel and a SHA-256 check; GitHub release lookup uses api.github.com. Builds show the exact command list before running, enforce a timeout and report the tail of the compiler output. Settings persist to ~/.qha/binary_injector.json; auto-scan no longer runs twice. Verified in the Flatpak: scan, a real HTTPS download and injection, make build and injection, escape blocked. 29 tests.",
+          "published": "2026-12-07T01:46:03Z",
+          "yanked": false
+        }
+      ],
+      "version": "1.2.0"
     },
     {
       "id": "git_plugin_marketplace",
