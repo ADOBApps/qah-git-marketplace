@@ -1,9 +1,9 @@
 {
   "name": "Binary Injector",
   "id": "binary_injector",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "Acxel Orozco",
-  "description": "Find, verify, download, build and inject the binaries that other QAH plugins need after installation. Reads binary_manifest.json, reports missing/checksum/unsupported entries, downloads over HTTPS with a size cap and SHA-256 verification, builds from a source folder with a timeout and captured output, and injects atomically with path containment.",
+  "description": "Find, verify, download and inject the binaries that other QAH plugins need after installation. Reads binary_manifest.json, reports missing/checksum/unsupported entries, downloads over HTTPS with a size cap and SHA-256 verification, and injects atomically with path containment. It does not compile anything: manifests that ask for a build are reported as unsupported.",
   "type": "python",
   "category": "tools",
   "main": "__init__.py",
