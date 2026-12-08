@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-07T01:48:32Z",
+  "updated": "2026-12-08T21:15:36Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -2021,6 +2021,44 @@
         }
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "vaps_poscar_editor",
+      "name": "VAPS POSCAR Editor",
+      "author": "Acxel Orozco",
+      "description": "Advanced POSCAR editor for VAPS with atom substitution, concentration control and combinatorial replacement strategies. Load by dialog or drag and drop (file or folder).",
+      "category": "tools",
+      "type": "python",
+      "dependencies": [
+        "numpy",
+        "matplotlib",
+        "sklearn",
+        "mpl_toolkits",
+        "scipy",
+        "pandas",
+        "joblib"
+      ],
+      "requires_qah": "",
+      "homepage": "",
+      "tags": [],
+      "price": 0.0,
+      "currency": "USD",
+      "price_model": "free",
+      "license_type": "free",
+      "max_activations": 100,
+      "versions": [
+        {
+          "version": "2.1.6",
+          "path": "plugins/vaps_poscar_editor/2.1.6/vaps_poscar_editor-2.1.6.qplugin.zip",
+          "url": "",
+          "sha256": "436bfca298b1d2176cb15b4587232b072e95c2f82b2ebac070741aeaa5a82673",
+          "size": 340115,
+          "changelog": "2.1.6: drag and drop. Drop a POSCAR file anywhere on the editor, or a folder that contains POSCAR/CONTCAR/POSCAR* and the first match is loaded. The text editor no longer accepts drops (it would have pasted the path into the POSCAR text), the status bar shows a drop hint, and the dialog and the drop now share one loader (_load_poscar_path) so a drop does not open the success modal. Verified offscreen: file drop, folder drop, missing file rejected, text drag rejected. Documentation updated.",
+          "published": "2026-12-08T21:15:36Z",
+          "yanked": false
+        }
+      ],
+      "version": "2.1.6"
     },
     {
       "id": "wheel_plugin_manager",
