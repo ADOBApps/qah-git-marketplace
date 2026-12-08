@@ -1,11 +1,11 @@
 {
   "name": "VAPS POSCAR Editor",
   "id": "vaps_poscar_editor",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "author": "Acxel Orozco",
   "description": "Advanced POSCAR editor for VAPS with atom substitution, concentration control and combinatorial replacement strategies. Load by dialog or drag and drop (file or folder).",
   "type": "python",
-  "category": "tools",
+  "category": "analysis",
   "main": "__init__.py",
   "dependencies": [
     "numpy",
@@ -31,5 +31,6 @@
     "default_concentration_unit": "fractional",
     "support_luajit": true,
     "max_suggestions": 100
-  }
+  },
+  "icon": "icon.png"
 }
