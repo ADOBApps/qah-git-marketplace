@@ -35,6 +35,11 @@ Use **Load POSCAR**, or drag the file from the file manager and drop it on the
 editor window. Dropping a folder looks for `POSCAR`, `CONTCAR`, `POSCAR*` and
 loads the first match. The status bar confirms the path that was loaded.
 
+The **Fast Molecular Assembly** tab accepts drops too: the first structure
+becomes the substrate, later drops add adsorbates (the *Load Substrate* button
+remains the way to replace the surface). A folder drop picks `POSCAR`/`CONTCAR`
+or the first `.xyz`/`.vasp` inside.
+
 ## Example
 
 Load a graphene POSCAR with 32 carbon atoms, substitute 10% with nitrogen:

@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-08T21:21:34Z",
+  "updated": "2026-12-08T21:33:59Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -2066,9 +2066,19 @@
           "changelog": "2.1.7: plugin icon and category. Adds a 256x256 icon.png (crystal-lattice motif with one substituted site) at the plugin root, declares it in the manifest (the host reads manifest['icon']) and makes __init__ prefer icon.png, keeping icons/icon.png as a fallback. The category moves from tools to analysis.",
           "published": "2026-12-08T21:21:34Z",
           "yanked": false
+        },
+        {
+          "version": "2.1.8",
+          "path": "plugins/vaps_poscar_editor/2.1.8/vaps_poscar_editor-2.1.8.qplugin.zip",
+          "url": "",
+          "sha256": "b9b6a8f32413579c9439f95e38bf4dc5fc5480ed5fc8fc7c9862ad91edfebc4a",
+          "size": 350954,
+          "changelog": "2.1.8: drag and drop in the Fast Molecular Assembly tab. AssemblyWidgetV2 accepts a dropped structure: the first drop fills the substrate, later drops add adsorbates (Load Substrate still replaces the surface). A folder drop resolves POSCAR/CONTCAR or the first xyz/vasp/poscar inside. The graphics view and the object list no longer swallow drops, and the status bar shows the target slot while hovering. Verified offscreen: POSCAR to substrate, XYZ to adsorbate, folder to adsorbate, text drag rejected.",
+          "published": "2026-12-08T21:33:59Z",
+          "yanked": false
         }
       ],
-      "version": "2.1.7"
+      "version": "2.1.8"
     },
     {
       "id": "wheel_plugin_manager",
