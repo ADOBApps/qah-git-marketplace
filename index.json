@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-09T00:48:55Z",
+  "updated": "2026-12-09T05:03:42Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -1326,9 +1326,19 @@
           "changelog": "1.0.0: headless contract tests for QAH plugins. Checks manifest (JSON, keys, id equals folder, version), files (main, declared icon), import (Plugin class), instantiation (initialize), menu actions, widget (offscreen construction and cleanup) and the runtime.lock.json declaration. Each plugin runs in its own process, so a crash, segfault or hang becomes a failed check instead of taking the tester down; the child stubs the QAH host and creates a QApplication before instantiating (plugins build QIcons in __init__). JSON report for the UI, JUnit XML for CI, exit code 0/1, 180 s default timeout. Verified on binary_injector, runtime_forge and xtb_gui (all pass, widget sizes and cleanup). 8 tests; 2-page LaTeX manual in documentation/.",
           "published": "2026-12-09T00:48:55Z",
           "yanked": false
+        },
+        {
+          "version": "1.0.1",
+          "path": "plugins/qah_plugin_tester/1.0.1/qah_plugin_tester-1.0.1.qplugin.zip",
+          "url": "",
+          "sha256": "f78be3d2810abec6047016814a92091c8deaf0cca948084e898baff861511f41",
+          "size": 198604,
+          "changelog": "1.0.1: progress bar and host-faithful checks. The UI now has a progress bar that follows the seven checks as they complete (the runner streams @@done events, tester_core parses them, the QThread forwards them to the bar). A sweep of all 38 installed plugins found three false results, now fixed: the runner puts the plugin folder AND its parent on sys.path like the host, so 'import utils' plugins load (cp2k_editor); manifest 'id' is optional as in the host, with the folder name as fallback (chargedensityanalyzer); a headless plugin whose get_widget() returns None but which has menu actions is accepted (plugin_health_guard). After the fixes the sweep is 38/38. 11 tests, 2-page manual.",
+          "published": "2026-12-09T05:03:42Z",
+          "yanked": false
         }
       ],
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "id": "qah_ssh",
