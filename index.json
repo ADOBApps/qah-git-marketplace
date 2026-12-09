@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-09T05:03:42Z",
+  "updated": "2026-12-09T05:05:11Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -1336,9 +1336,19 @@
           "changelog": "1.0.1: progress bar and host-faithful checks. The UI now has a progress bar that follows the seven checks as they complete (the runner streams @@done events, tester_core parses them, the QThread forwards them to the bar). A sweep of all 38 installed plugins found three false results, now fixed: the runner puts the plugin folder AND its parent on sys.path like the host, so 'import utils' plugins load (cp2k_editor); manifest 'id' is optional as in the host, with the folder name as fallback (chargedensityanalyzer); a headless plugin whose get_widget() returns None but which has menu actions is accepted (plugin_health_guard). After the fixes the sweep is 38/38. 11 tests, 2-page manual.",
           "published": "2026-12-09T05:03:42Z",
           "yanked": false
+        },
+        {
+          "version": "1.0.2",
+          "path": "plugins/qah_plugin_tester/1.0.2/qah_plugin_tester-1.0.2.qplugin.zip",
+          "url": "",
+          "sha256": "e75734d878d8c03175dc20ec3a9c232de3ab490233b17f947a3b0e73ac5ce42c",
+          "size": 198610,
+          "changelog": "1.0.2: fix the progress bar import. 1.0.1 used QProgressBar but the import line was never updated, so opening the tab raised NameError; the CLI tests never build the UI, which is why 11 tests passed. The import is fixed and tests/test_widget.py now constructs the widget offscreen and asserts the bar exists (12 tests). Also in 1.0.1: the progress bar follows the seven checks, the runner mirrors the host sys.path, manifest id is optional, headless plugins with menu actions pass; the 38-plugin sweep is 38/38.",
+          "published": "2026-12-09T05:05:11Z",
+          "yanked": false
         }
       ],
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "qah_ssh",
