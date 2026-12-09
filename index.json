@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-09T00:48:19Z",
+  "updated": "2026-12-09T00:48:55Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -1299,6 +1299,36 @@
         }
       ],
       "version": "1.0.1"
+    },
+    {
+      "id": "qah_plugin_tester",
+      "name": "QAH Plugin Tester",
+      "author": "Acxel Orozco",
+      "description": "Headless contract tests for QAH plugins: manifest, files, import, plugin instantiation, widget construction and cleanup, runtime declaration. JUnit XML for CI, JSON for tooling, and a UI that runs each plugin in its own process.",
+      "category": "development",
+      "type": "python",
+      "dependencies": [],
+      "requires_qah": "",
+      "homepage": "",
+      "tags": [],
+      "price": 0.0,
+      "currency": "USD",
+      "price_model": "free",
+      "license_type": "free",
+      "max_activations": 100,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "path": "plugins/qah_plugin_tester/1.0.0/qah_plugin_tester-1.0.0.qplugin.zip",
+          "url": "",
+          "sha256": "50a1177f5d4fdd4569f0484c1ad5a2ac920f42001f17dc67607ef5d127da44ec",
+          "size": 196005,
+          "changelog": "1.0.0: headless contract tests for QAH plugins. Checks manifest (JSON, keys, id equals folder, version), files (main, declared icon), import (Plugin class), instantiation (initialize), menu actions, widget (offscreen construction and cleanup) and the runtime.lock.json declaration. Each plugin runs in its own process, so a crash, segfault or hang becomes a failed check instead of taking the tester down; the child stubs the QAH host and creates a QApplication before instantiating (plugins build QIcons in __init__). JSON report for the UI, JUnit XML for CI, exit code 0/1, 180 s default timeout. Verified on binary_injector, runtime_forge and xtb_gui (all pass, widget sizes and cleanup). 8 tests; 2-page LaTeX manual in documentation/.",
+          "published": "2026-12-09T00:48:55Z",
+          "yanked": false
+        }
+      ],
+      "version": "1.0.0"
     },
     {
       "id": "qah_ssh",
