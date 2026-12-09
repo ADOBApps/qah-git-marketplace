@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-09T00:12:59Z",
+  "updated": "2026-12-09T00:28:13Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -1696,7 +1696,7 @@
       "id": "runtime_forge",
       "name": "Runtime Forge",
       "author": "Acxel Orozco",
-      "description": "Per-plugin Python environments for QAH: hash-pinned wheel locks, one site-packages per plugin, a persistent JSON-RPC host, build history and rollback, RECORD-verified installs and a plugin-facing activate() API. Dependency isolation and integrity - not a security sandbox.",
+      "description": "Per-plugin Python environments for QAH: hash-pinned wheel locks, one site-packages per plugin, a persistent JSON-RPC host, build history and rollback, RECORD-verified installs, headless-safe API and a plugin-facing activate() API. Dependency isolation and integrity - not a security sandbox.",
       "category": "development",
       "type": "python",
       "dependencies": [],
@@ -1728,9 +1728,19 @@
           "changelog": "1.1.0: usable as a dependency-isolation tool. The review found the plugin was an inspector: no plugin could import from a runtime, and the tag matcher rejected every Windows binary wheel (win_amd64) and macOS arm64 wheel. Now: tag matching via packaging.tags with a corrected manual fallback (win_amd64, macosx_arm64/universal2, manylinux/musllinux, abi3, compressed tag sets); mandatory SHA-256 and staged install with unique build ids and a per-plugin lock; build history so rollback is a stack; Doctor re-hashes every file in *.dist-info/RECORD; HTTPS-only downloads with a size cap, temp file and atomic replace; bounded extraction that refuses absolute paths, .., drive letters, Windows device names and duplicates; persistent JSON-RPC host (one interpreter per runtime, per-request timeout and restart); plugin-facing api.activate()/activated()/call()/execute(); Cancel for installs, exec confirmation that states it is not a sandbox, wheel-cache pruning, a working menu action and an error widget. README and in-app docs reframed as dependency isolation + integrity, not a security sandbox. 40 tests (tag matrix, zip-slip, caps, hash, install/history/rollback, RECORD, host reuse/timeout, API).",
           "published": "2026-12-09T00:12:59Z",
           "yanked": false
+        },
+        {
+          "version": "1.1.1",
+          "path": "plugins/runtime_forge/1.1.1/runtime_forge-1.1.1.qplugin.zip",
+          "url": "",
+          "sha256": "203c324643901ba24b4df59f58d70b7c64cebcea6702686cd3a672dfb3694a7f",
+          "size": 40968,
+          "changelog": "1.1.1: practical example, headless API, fuller documentation. Adds documentation/PRACTICAL_EXAMPLE.md \u2014 a real walkthrough with two plugins using six 1.16.0 and 1.17.0 at the same time: pip download wheelhouse, lock, install (0.10 s), doctor (5 RECORD files), activate (import six -> 1.16.0), and two host processes returning 1.16.0 and 1.17.0 simultaneously, plus troubleshooting and the limits. README and in-app docs gain a condensed version. __init__.py now imports Qt lazily, so runtime_forge.api is importable on a headless node (CLI, CI, cluster); importing the API used to fail without PySide6. The LLM-ALP bridge was expanded (worked example with figure, activation order and sys.modules, wheelhouse as the resolution step, two more failure modes). 40 tests.",
+          "published": "2026-12-09T00:28:13Z",
+          "yanked": false
         }
       ],
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "secure_share",
