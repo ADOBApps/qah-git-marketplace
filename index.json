@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-09T00:28:13Z",
+  "updated": "2026-12-09T00:30:00Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -1738,9 +1738,19 @@
           "changelog": "1.1.1: practical example, headless API, fuller documentation. Adds documentation/PRACTICAL_EXAMPLE.md \u2014 a real walkthrough with two plugins using six 1.16.0 and 1.17.0 at the same time: pip download wheelhouse, lock, install (0.10 s), doctor (5 RECORD files), activate (import six -> 1.16.0), and two host processes returning 1.16.0 and 1.17.0 simultaneously, plus troubleshooting and the limits. README and in-app docs gain a condensed version. __init__.py now imports Qt lazily, so runtime_forge.api is importable on a headless node (CLI, CI, cluster); importing the API used to fail without PySide6. The LLM-ALP bridge was expanded (worked example with figure, activation order and sys.modules, wheelhouse as the resolution step, two more failure modes). 40 tests.",
           "published": "2026-12-09T00:28:13Z",
           "yanked": false
+        },
+        {
+          "version": "1.1.2",
+          "path": "plugins/runtime_forge/1.1.2/runtime_forge-1.1.2.qplugin.zip",
+          "url": "",
+          "sha256": "5bc8bab303640ef3b8133d0e3a18a91a0d6a5153fb38f33426a7dbfbb55c9868",
+          "size": 284731,
+          "changelog": "1.1.2: official practical manual as LaTeX. The shipped documentation is now a typeset manual (documentation/RUNTIME_FORGE_PRACTICAL.tex + .pdf, 4 pages, 0 errors/overfull) instead of Markdown: wheelhouse, lock, install (0.10 s), doctor (5 RECORD files), activate (six 1.16.0), two host processes returning 1.16.0 and 1.17.0 at once, when to use activate vs the host, troubleshooting and limits, with the verbatim transcript. README and the in-app docs link to the PDF; the Markdown draft moved to the git-ignored .devctx.",
+          "published": "2026-12-09T00:30:00Z",
+          "yanked": false
         }
       ],
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "id": "secure_share",
