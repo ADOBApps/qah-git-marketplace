@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-09T00:30:00Z",
+  "updated": "2026-12-09T00:48:19Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -1696,7 +1696,7 @@
       "id": "runtime_forge",
       "name": "Runtime Forge",
       "author": "Acxel Orozco",
-      "description": "Per-plugin Python environments for QAH: hash-pinned wheel locks, one site-packages per plugin, a persistent JSON-RPC host, build history and rollback, RECORD-verified installs, headless-safe API and a plugin-facing activate() API. Dependency isolation and integrity - not a security sandbox.",
+      "description": "Per-plugin Python environments for QAH: hash-pinned wheel locks, one site-packages per plugin, runtime.lock.json declaration with ensure(), a persistent JSON-RPC host, build history and rollback, RECORD-verified installs, SBOM export and a plugin-facing activate() API. Dependency isolation and integrity - not a sandbox.",
       "category": "development",
       "type": "python",
       "dependencies": [],
@@ -1748,9 +1748,19 @@
           "changelog": "1.1.2: official practical manual as LaTeX. The shipped documentation is now a typeset manual (documentation/RUNTIME_FORGE_PRACTICAL.tex + .pdf, 4 pages, 0 errors/overfull) instead of Markdown: wheelhouse, lock, install (0.10 s), doctor (5 RECORD files), activate (six 1.16.0), two host processes returning 1.16.0 and 1.17.0 at once, when to use activate vs the host, troubleshooting and limits, with the verbatim transcript. README and the in-app docs link to the PDF; the Markdown draft moved to the git-ignored .devctx.",
           "published": "2026-12-09T00:30:00Z",
           "yanked": false
+        },
+        {
+          "version": "1.2.0",
+          "path": "plugins/runtime_forge/1.2.0/runtime_forge-1.2.0.qplugin.zip",
+          "url": "",
+          "sha256": "d6ad2b0ed5000a000b3c0dea1f4f1661b07b90d1568ff0490a9f491fa2e43cd1",
+          "size": 289744,
+          "changelog": "1.2.0: runtime.lock.json declaration and SBOM. api.ensure(plugin_id) installs the runtime from runtime.lock.json next to the plugin when it is missing (explicit, never on import; returns present/installed); CLI ensure. api.sbom/export_sbom and a runtime.sbom.json written into every build list the wheels, SHA-256 and platform for reproducibility; CLI sbom. api.API_VERSION lets a plugin pin the API. The practical manual gains 'Declaring the runtime' and 'Bill of materials' (4 pages, 0 errors), README and in-app docs updated. 48 tests.",
+          "published": "2026-12-09T00:48:19Z",
+          "yanked": false
         }
       ],
-      "version": "1.1.2"
+      "version": "1.2.0"
     },
     {
       "id": "secure_share",
