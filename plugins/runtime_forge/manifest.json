@@ -1,15 +1,14 @@
 {
   "name": "Runtime Forge",
   "id": "runtime_forge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Acxel Orozco",
-  "description": "Isolated per-plugin Python runtimes: hash-pinned wheel lock files, per-plugin site-packages, JSON-RPC runtime host, rollback, Sentinel integration, UI and CLI.",
+  "description": "Per-plugin Python environments for QAH: hash-pinned wheel locks, one site-packages per plugin, a persistent JSON-RPC host, build history and rollback, RECORD-verified installs and a plugin-facing activate() API. Dependency isolation and integrity - not a security sandbox.",
   "type": "python",
   "category": "development",
   "main": "__init__.py",
   "dependencies": [],
   "icon": "icon.svg",
-  "requires_qah": "2.0.8",
   "marketplace": {
     "price": 0.0,
     "currency": "USD",

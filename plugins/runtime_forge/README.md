@@ -1,37 +1,82 @@
 # Runtime Forge
 
-Isolated, **per-plugin Python runtimes** for QAH with hash-locked wheels and a
-JSON-RPC host.
+**Per-plugin Python environments for QAH**: hash-locked wheels, one
+`site-packages` per plugin, a persistent JSON-RPC host, build history and
+rollback.
 
-Runtime Forge is the installer side of the dependency story: Plugin Sentinel is
-the audit/security side. Forge never imports heavy packages into QAH; it builds
-a per-plugin `site-packages` and runs plugin code in a separate interpreter.
+Runtime Forge is a *dependency* tool. It lets two plugins use different
+versions of numpy, scipy or pydft without touching QAH's shared
+`app_packages`, and it makes those environments reproducible (every wheel is
+pinned by SHA-256).
 
-> **MVP scope.** Wheels only. No pip, setup.py, sdists, cargo or build scripts.
-> There is no automatic dependency resolver: the lock must list every wheel.
-
----
+It is **not** a security sandbox: the host runs with your user permissions and
+can read files, use the network and start processes. Sentinel is the security
+side; Forge provides integrity (pinned hashes, HTTPS, bounded extraction) and
+the audit hook Sentinel watches.
 
 ## Why
 
-Some plugins need modules that are not in QAH, for example `pydft` (pure Python)
-or numpy/scipy wheels. Installing them into QAH's shared `app_packages` risks
-version conflicts and ABI problems. Runtime Forge keeps each plugin’s packages
-separate.
+QAH ships one fixed set of packages. The moment two plugins need different
+versions of a compiled dependency, you either pin everyone to one version,
+freeze the host, or refuse the plugin. A per-plugin runtime removes the
+conflict, and the separate interpreter is the only way to have two
+C-extension versions at once — one Python process cannot.
+
+## Quick start
+
+**UI** — Plugins → Runtime Forge: pick the plugin id and interpreter, add the
+wheels, *Build lock*, *Install runtime*. Runtimes can be doctored, rolled back
+and removed from the first tab.
+
+**CLI**
+
+```bash
+python runtime_forge_cli.py lock --plugin pydft_plugin --wheels *.whl --out pydft.lock.json
+python runtime_forge_cli.py install pydft.lock.json --wheel-dir .
+python runtime_forge_cli.py doctor pydft_plugin
+python runtime_forge_cli.py ping pydft_plugin
+python runtime_forge_cli.py gc --max-mb 2048
+```
+
+**From a plugin**
+
+```python
+from runtime_forge.api import activate
+activate("pydft_plugin")      # prepend its site-packages (and bin)
+import pydft                  # resolves from the runtime, not QAH
+
+# or run code without importing it into QAH:
+from runtime_forge.api import call
+call("pydft_plugin", "pydft", "run", [args])
+```
+
+`activate()` is idempotent; `api.activated()` restores `sys.path` when the
+block ends.
+
+## Guarantees
+
+| rule | detail |
+|---|---|
+| hash pinned | every lock entry needs a SHA-256; a mismatch aborts the install |
+| HTTPS only | `file://` needs `allow_file=True`, plain HTTP is refused |
+| bounded download | size cap (512 MB default), temp file + atomic replace |
+| bounded extraction | per-file and total limits; absolute paths, `..`, drive letters, Windows device names and duplicate entries are rejected |
+| staged install | build in `versions/.<id>.tmp`, then rename; one install per plugin (lock file) |
+| history | every build is kept; rollback walks the history |
+| verified | Doctor re-hashes every file listed in `*.dist-info/RECORD` |
+| cached | wheels are cached and pruned to a size limit |
 
 ## Layout
 
 ```text
-%USERPROFILE%\QAH\runtimes\<plugin_id>\
-  current.json
-  versions\<build>\
-    site-packages\
-    bin\
+~/QAH/runtimes/<plugin_id>/
+  current.json            active build, previous, history
+  versions/<build>/
+    site-packages/
+    bin/
     lock.json
     build.json
 ```
-
-Previous builds are retained for rollback.
 
 ## Lock file
 
@@ -40,71 +85,47 @@ Previous builds are retained for rollback.
   "format": "qah-runtime-lock",
   "version": 1,
   "plugin_id": "pydft_plugin",
-  "runtime": "python",
   "python": "3.12.5",
-  "interpreter": "C:\\Python312\\python.exe",
   "wheels": [
-    {
-      "filename": "pydft-0.1.0-py3-none-any.whl",
-      "sha256": "...",
-      "size": 12345,
-      "python_tag": "py3",
-      "abi_tag": "none",
-      "platform_tag": "any"
-    }
+    {"filename": "pydft-0.1.0-py3-none-any.whl", "sha256": "…",
+     "python_tag": "py3", "abi_tag": "none", "platform_tag": "any"}
   ]
 }
 ```
 
-Wheels are checked against the interpreter Python version and the host platform
-tags before extraction. SHA256 is verified at install time.
+Wheels are checked against the interpreter version **and** the machine's tags
+(`packaging.tags` when available, with a manual fallback that understands
+`win_amd64`, `macosx_*_arm64`/`universal2`, `manylinux` and `musllinux`).
 
-## Python interpreter
+## Host protocol
 
-Runtime Forge probes `python3`, `python`, and on Windows `py -3`. QAH's Briefcase
-Windows bundle often has no `python.exe`; select a portable/system Python in the
-Builder. The interpreter is shared, while `site-packages` is isolated per plugin.
+One JSON object per line, one persistent process per runtime:
 
-## UI
-
-- **Runtimes** — active builds, doctor, rollback, remove, open folder.
-- **Builder** — plugin id, interpreter, wheel list, lock preview, install.
-- **Host** — ping, import, call and execute code in the isolated runtime.
-- **Documentation** — protocol, lock format, Rust/native notes, limitations.
-
-## CLI
-
-```powershell
-python runtime_forge_cli.py list
-python runtime_forge_cli.py lock --plugin pydft_plugin --wheels *.whl --out pydft.lock.json
-python runtime_forge_cli.py install pydft.lock.json --wheel-dir .
-python runtime_forge_cli.py doctor pydft_plugin
-python runtime_forge_cli.py ping pydft_plugin
-python runtime_forge_cli.py import pydft_plugin pydft
-python runtime_forge_cli.py call pydft_plugin pydft add --args "[1,2]"
+```json
+{"id": 1, "method": "ping"}
+{"id": 1, "method": "import", "params": {"module": "pydft"}}
+{"id": 1, "method": "call", "params": {"module": "pydft", "function": "add", "args": [1, 2]}}
+{"id": 1, "method": "exec", "params": {"code": "result = 6 * 7"}}
 ```
 
-## Sentinel integration
-
-After install, Runtime Forge registers the runtime build directory and native
-files with `plugin_sentinel.sentinel_api`. Run the host under Sentinel's sandbox
-for behavioural testing.
-
-## Rust / native
-
-Rust has no runtime to install. Ship a prebuilt wheel (maturin) or platform
-binary; validate it with Plugin Sentinel's native scanner. Do not require cargo
-on the user machine.
+Requests time out and restart the host; plugin prints are captured into the
+response, so they never corrupt the protocol. `exec` is arbitrary code by
+design — the GUI asks before running it.
 
 ## Limitations
 
-- No dependency resolver; list all wheels in the lock.
-- Wheels only; no source builds.
-- Shared interpreter; only `site-packages` is isolated.
-- No automatic Python download in this MVP.
-- A Python environment is not a security boundary.
+- no dependency resolver: the lock must list every wheel;
+- wheels only: no sdists, `setup.py` or cargo;
+- the interpreter is shared; only `site-packages` is isolated;
+- no automatic Python download: choose a portable interpreter on Windows;
+- the host is not sandboxed (see the note at the top).
 
----
+## Tests
 
-Version: 1.0.0  
-Author: Acxel Orozco
+```bash
+python -m unittest discover -s tests -v
+```
+
+Covers the tag matrix (Windows/macOS/Linux, ABI, musl), zip-slip and the size
+caps, hash mismatch, install/history/rollback, Doctor's RECORD check, the
+persistent host (reuse, timeout, restart) and the plugin API.

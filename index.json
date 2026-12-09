@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-08T21:33:59Z",
+  "updated": "2026-12-09T00:12:59Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -1696,11 +1696,11 @@
       "id": "runtime_forge",
       "name": "Runtime Forge",
       "author": "Acxel Orozco",
-      "description": "Isolated per-plugin Python runtimes: hash-pinned wheel lock files, per-plugin site-packages, JSON-RPC runtime host, rollback, Sentinel integration, UI and CLI.",
+      "description": "Per-plugin Python environments for QAH: hash-pinned wheel locks, one site-packages per plugin, a persistent JSON-RPC host, build history and rollback, RECORD-verified installs and a plugin-facing activate() API. Dependency isolation and integrity - not a security sandbox.",
       "category": "development",
       "type": "python",
       "dependencies": [],
-      "requires_qah": "2.0.8",
+      "requires_qah": "",
       "homepage": "",
       "tags": [],
       "price": 0.0,
@@ -1718,9 +1718,19 @@
           "changelog": "Initial Runtime Forge release: isolated per-plugin Python site-packages, hash-locked wheel installs, JSON-RPC runtime host, rollback, Sentinel integration, UI and CLI. Wheels only; no pip/setup.py/cargo on the user machine.",
           "published": "2026-11-08T06:07:27Z",
           "yanked": false
+        },
+        {
+          "version": "1.1.0",
+          "path": "plugins/runtime_forge/1.1.0/runtime_forge-1.1.0.qplugin.zip",
+          "url": "",
+          "sha256": "d7f31a0ec8113c74bf764581d4681d9d220e0ddaa86da691057cd950055438ad",
+          "size": 37992,
+          "changelog": "1.1.0: usable as a dependency-isolation tool. The review found the plugin was an inspector: no plugin could import from a runtime, and the tag matcher rejected every Windows binary wheel (win_amd64) and macOS arm64 wheel. Now: tag matching via packaging.tags with a corrected manual fallback (win_amd64, macosx_arm64/universal2, manylinux/musllinux, abi3, compressed tag sets); mandatory SHA-256 and staged install with unique build ids and a per-plugin lock; build history so rollback is a stack; Doctor re-hashes every file in *.dist-info/RECORD; HTTPS-only downloads with a size cap, temp file and atomic replace; bounded extraction that refuses absolute paths, .., drive letters, Windows device names and duplicates; persistent JSON-RPC host (one interpreter per runtime, per-request timeout and restart); plugin-facing api.activate()/activated()/call()/execute(); Cancel for installs, exec confirmation that states it is not a sandbox, wheel-cache pruning, a working menu action and an error widget. README and in-app docs reframed as dependency isolation + integrity, not a security sandbox. 40 tests (tag matrix, zip-slip, caps, hash, install/history/rollback, RECORD, host reuse/timeout, API).",
+          "published": "2026-12-09T00:12:59Z",
+          "yanked": false
         }
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "secure_share",
