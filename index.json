@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-14T00:47:10Z",
+  "updated": "2026-12-14T01:46:55Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -518,9 +518,19 @@
           "changelog": "1.10.51: XYZ trajectory playback in the 3D viewer. The ADOBMD 3D view (inside Viewer) gains a Trajectory group: open a multi-frame XYZ, play/pause, a frame slider, 1-60 fps, loop, and a frame label. Positions are applied in place (O(N) per frame; colours, radii and bonds are built once), parsing runs in a QThread so the UI stays responsive, bonds are drawn up to 3000 atoms and skipped above, and loading a .data file clears the trajectory. The parser rejects truncated frames, a changing element list and files over 2 GiB. Manual: trajectory paragraph plus four pre-existing overfull boxes fixed (14 pages, 0 errors, 0 overfull). Verified offscreen with a 3-frame XYZ: slider 0-2, frame 2 moves atom 0 from 0.0 to 0.2 A, play advances 0-1-2, .data clears it.",
           "published": "2026-12-14T00:47:10Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.52",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.52/adobmd_gui-1.10.52.qplugin.zip",
+          "sha256": "f6f71297e3e6e86b73b8b48b22582fbf13013d510c1b530e46361b11b0908676",
+          "size": 88631721,
+          "changelog": "1.10.52: drag and drop with content-based detection. Drop a file on the Viewer (or the ADOBMD 3D view) and the content decides: an ADOBMD unified data file loads as a structure, an XYZ with one frame as a single structure (slider disabled), an XYZ with several frames as a trajectory; anything else is refused. Detection inspects the first lines (the 'N atoms' line, Masses/Atoms), not the extension, so a no-extension data file or a mislabelled .xyz is classified correctly. The whole Viewer routes the drop to the ADOBMD 3D tab and selects it; the graphics view no longer swallows drops. Verified offscreen: data 33 atoms, single XYZ 1 frame, 2-frame XYZ slider on, extensionless files, text refused. Manual 14 pages, 0 errors, 0 overfull.",
+          "published": "2026-12-14T01:46:55Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.51"
+      "version": "1.10.52"
     },
     {
       "id": "binary_injector",
