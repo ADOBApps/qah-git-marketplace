@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-15T01:06:25Z",
+  "updated": "2026-12-15T01:13:29Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -2211,9 +2211,19 @@
           "changelog": "TiO2 workbench 1.1.4: Train/ONNX default output moved to QAH/plugin_files/tio2_ml_reactivity/model.onnx (cross-platform Path.home(); Windows and Linux/macOS), matching the Wannier90 default directory; Predict fallback updated; README and User Guide synced.",
           "published": "2026-12-15T01:06:25Z",
           "yanked": false
+        },
+        {
+          "version": "1.1.5",
+          "path": "plugins/tio2_ml_reactivity/1.1.5/tio2_ml_reactivity-1.1.5.qplugin.zip",
+          "url": "",
+          "sha256": "a771a246e7f5613a955030d98083a83d16bad6ac946d640243e892a5522fd95e",
+          "size": 862554,
+          "changelog": "TiO2 workbench 1.1.5: whole workspace default moved to QAH/plugin_files/tio2_ml_reactivity (dataset, model.onnx, wannier and CSV/JSON exports), cross-platform via Path.home(); Windows and Linux/macOS documented; manifest workspace updated.",
+          "published": "2026-12-15T01:13:29Z",
+          "yanked": false
         }
       ],
-      "version": "1.1.4"
+      "version": "1.1.5"
     },
     {
       "id": "vaps_poscar_editor",

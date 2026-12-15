@@ -114,7 +114,7 @@ Formal guide: `documentation/user_guide.pdf` (7 pages); methods manual:
 
 ## Status
 
-Version **1.1.4** — functional skeleton.
+Version **1.1.5** — functional skeleton.
 
 Implemented:
 
@@ -158,17 +158,13 @@ The plugin resolves `Path.home()` at runtime, so the same code runs on
 Linux, macOS and Windows.  By default it writes to:
 
 ```text
-Linux/macOS: ~/QAH/tio2_ml_reactivity/          Windows: %USERPROFILE%\QAH\tio2_ml_reactivity\
-  dataset/dataset.sqlite                          dataset\dataset.sqlite
-  dataset/arrays.npz                              dataset\arrays.npz
-
-Plugin-files workspace (default ONNX output and Wannier90 work directory):
-  Linux/macOS: ~/QAH/plugin_files/tio2_ml_reactivity/
-    model.onnx                                    (Train / ONNX default output)
-    wannier/                                      (Wannier90 default work directory)
-  Windows:     %USERPROFILE%\QAH\plugin_files\tio2_ml_reactivity\
-    model.onnx
-    wannier\
+Linux/macOS: ~/QAH/plugin_files/tio2_ml_reactivity/
+Windows:     %USERPROFILE%\QAH\plugin_files\tio2_ml_reactivity\
+  dataset/dataset.sqlite        SQLite frame store
+  dataset/arrays.npz            frame descriptors / arrays
+  model.onnx                    Train / ONNX default output
+  wannier/                      Wannier90 default work directory
+  dataset.csv, labels.csv, session.json, raman.csv (default export names)
 ```
 
 ## Quick start
