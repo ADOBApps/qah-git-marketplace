@@ -34,9 +34,8 @@ output  log_variance    (batch, 6)
 Synthetic smoke test:
 
 ```bash
-cd /home/adob/QAH/plugin_projects
-PYTHONPATH=$PWD /home/adob/anaconda3/envs/briefcase-1/bin/python \
-    -m tio2_ml_reactivity.nn.train --data synthetic --epochs 20 \
+cd ~/QAH/plugin_projects          # Windows: %USERPROFILE%\QAH\plugin_projects
+PYTHONPATH=$PWD python3 -m tio2_ml_reactivity.nn.train --data synthetic --epochs 20 \
     --out /tmp/tio2_nn_smoke
 ```
 
@@ -86,7 +85,7 @@ low-fidelity rung; `baseline_mae` is the number the delta model has to beat.
 Run the tests:
 
 ```bash
-cd /home/adob/QAH/plugin_projects
+cd ~/QAH/plugin_projects          # Windows: %USERPROFILE%\QAH\plugin_projects
 PYTHONPATH=$PWD python3 tio2_ml_reactivity/tests/test_extras.py
 ```
 
@@ -94,7 +93,7 @@ PYTHONPATH=$PWD python3 tio2_ml_reactivity/tests/test_extras.py
 ## Command-line interface
 
 ```bash
-cd /home/adob/QAH/plugins/python_plugins
+cd ~/QAH/plugins/python_plugins   # Windows: %USERPROFILE%\QAH\plugins\python_plugins
 PYTHONPATH=$PWD python3 -m tio2_ml_reactivity.cli info
 PYTHONPATH=$PWD python3 -m tio2_ml_reactivity.cli selftest      # 12 checks
 PYTHONPATH=$PWD python3 -m tio2_ml_reactivity.cli describe structure.xyz
@@ -115,7 +114,7 @@ Formal guide: `documentation/user_guide.pdf` (7 pages); methods manual:
 
 ## Status
 
-Version **1.1.2** — functional skeleton.
+Version **1.1.3** — functional skeleton.
 
 Implemented:
 
@@ -155,16 +154,18 @@ Restart QAH and open **Plugins → TiO2 Raman / Reactivity Workbench**.
 
 ## Workspace
 
-By default the plugin writes to:
+The plugin resolves `Path.home()` at runtime, so the same code runs on
+Linux, macOS and Windows.  By default it writes to:
 
 ```text
-~/QAH/tio2_ml_reactivity/
-├── dataset/
-│   ├── dataset.sqlite
-│   └── arrays.npz
-└── model.onnx
+Linux/macOS: ~/QAH/tio2_ml_reactivity/          Windows: %USERPROFILE%\QAH\tio2_ml_reactivity\
+  dataset/dataset.sqlite                          dataset\dataset.sqlite
+  dataset/arrays.npz                              dataset\arrays.npz
+  model.onnx                                      model.onnx
 
-~/QAH/plugin_files/tio2_ml_reactivity/wannier/   # default Wannier90 work directory
+Default Wannier90 work directory:
+  Linux/macOS: ~/QAH/plugin_files/tio2_ml_reactivity/wannier
+  Windows:     %USERPROFILE%\QAH\plugin_files\tio2_ml_reactivity\wannier
 ```
 
 ## Quick start
