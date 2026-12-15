@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-14T20:03:50Z",
+  "updated": "2026-12-15T00:20:10Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -2141,6 +2141,39 @@
         }
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "tio2_ml_reactivity",
+      "name": "TiO2 Raman / Reactivity Workbench",
+      "author": "Acxel Orozco",
+      "description": "QAH workbench for ADOBMD, Wannier90, Raman spectra, ML training and ONNX inference on TiO2 surfaces.",
+      "category": "analysis",
+      "type": "python",
+      "dependencies": [
+        "numpy",
+        "matplotlib"
+      ],
+      "requires_qah": "2.0.8",
+      "homepage": "",
+      "tags": [],
+      "price": 0.0,
+      "currency": "USD",
+      "price_model": "free",
+      "license_type": "free",
+      "max_activations": 3,
+      "versions": [
+        {
+          "version": "1.1.1",
+          "path": "plugins/tio2_ml_reactivity/1.1.1/tio2_ml_reactivity-1.1.1.qplugin.zip",
+          "url": "",
+          "sha256": "7065f02688ae6527a7aaf52538c1f0963bf0ab56033ade449cab7b189c919717",
+          "size": 860694,
+          "changelog": "TiO2 workbench 1.1.1: headless CLI works without PySide6/onnxruntime (NumPy ridge fallback), GUI Predict matches CLI output and default model path, bridge receiver batches events and imports dataset asynchronously without blocking, locale-safe qah_bridge integration, 12-atom periodic example and 8-page TikZ workflow User Guide.",
+          "published": "2026-12-15T00:20:10Z",
+          "yanked": false
+        }
+      ],
+      "version": "1.1.1"
     },
     {
       "id": "vaps_poscar_editor",
