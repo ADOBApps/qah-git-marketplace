@@ -115,7 +115,7 @@ Formal guide: `documentation/user_guide.pdf` (7 pages); methods manual:
 
 ## Status
 
-Version **1.1.1** — functional skeleton.
+Version **1.1.2** — functional skeleton.
 
 Implemented:
 
@@ -162,8 +162,9 @@ By default the plugin writes to:
 ├── dataset/
 │   ├── dataset.sqlite
 │   └── arrays.npz
-├── wannier/
 └── model.onnx
+
+~/QAH/plugin_files/tio2_ml_reactivity/wannier/   # default Wannier90 work directory
 ```
 
 ## Quick start

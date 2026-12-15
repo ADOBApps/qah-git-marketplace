@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-15T00:20:39Z",
+  "updated": "2026-12-15T00:23:50Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -2181,9 +2181,19 @@
           "changelog": "TiO2 workbench 1.1.1: headless CLI works without PySide6/onnxruntime (NumPy ridge fallback), GUI Predict matches CLI output and default model path, bridge receiver batches events and imports dataset asynchronously without blocking, locale-safe qah_bridge integration, 12-atom periodic example and 8-page TikZ workflow User Guide.",
           "published": "2026-12-15T00:20:10Z",
           "yanked": false
+        },
+        {
+          "version": "1.1.2",
+          "path": "plugins/tio2_ml_reactivity/1.1.2/tio2_ml_reactivity-1.1.2.qplugin.zip",
+          "url": "",
+          "sha256": "26b46d57079b725f663cbdb3e4f71c61f5a7d84900601d51e812197424360f8c",
+          "size": 861016,
+          "changelog": "TiO2 workbench 1.1.2: default Wannier90 working directory changed to /home/adob/QAH/plugin_files/tio2_ml_reactivity/wannier (README and User Guide updated); CLI/GUI parity and non-blocking bridge from 1.1.1.",
+          "published": "2026-12-15T00:23:50Z",
+          "yanked": false
         }
       ],
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "id": "vaps_poscar_editor",
