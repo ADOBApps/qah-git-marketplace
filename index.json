@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-15T00:20:10Z",
+  "updated": "2026-12-15T00:20:39Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -538,9 +538,19 @@
           "changelog": "1.10.53: engine v11.13 (plugin ABI 3), .ff-relative plugin paths, data parser hang. (1) The embedded engine library was ADOBMD v11.12 (host plugin ABI 2), so qah_bridge 0.1.0 (ABI 3) was refused with 'ABI version mismatch: plugin=3 host=2'; refreshed md_engine/lib/linux/libadobmd.so and lib/windows/libadobmd.dll in both the source tree and the installed plugin from ADOBMD current/ (v11.13), old files kept under old/, lib.txt updated. (2) ADOBMD resolves plugins and params inside a .ff against the process CWD; MDRunner now chdirs to the .ff directory around set_potential and restores the CWD, so ../../qah_bridge.so works from QAH. (3) Fixed a real hang in the Python .data parser: the header loop never advanced past 'N atoms'/'xlo xhi' lines and _parse_masses swallowed the Atoms section (the Fortran parser had masked both); slab12/fragment/tio now parse 12/33/3 atoms. End-to-end in the Flatpak: ffi_bridge v11.13, plugin_load 'loaded qah_bridge 0.1.0 abi=3' through the relative path, 2 steps, 4 frame events received.",
           "published": "2026-12-14T20:03:50Z",
           "yanked": false
+        },
+        {
+          "version": "1.10.54",
+          "path": "",
+          "url": "https://github.com/ADOBApps/qah-git-marketplace/releases/download/adobmd_gui-v1.10.54/adobmd_gui-1.10.54.qplugin.zip",
+          "sha256": "858a6cb60308db81535fd9348a7f2bd859ab175cecde1e92a2027849770ac0c1",
+          "size": 89935182,
+          "changelog": "ADOBMD GUI 1.10.54: MD Simulation tab fixed for CUSTOM plugins and periodic TiO2 slabs; embedded libadobmd v11.13 (plugin ABI 3) with Ti/Sn element mapping, relative .ff paths resolved against the data/.ff directories, full periodic-table element map, and qah_bridge frames now stream to QAH from the MD tab.",
+          "published": "2026-12-15T00:20:39Z",
+          "yanked": false
         }
       ],
-      "version": "1.10.53"
+      "version": "1.10.54"
     },
     {
       "id": "binary_injector",
