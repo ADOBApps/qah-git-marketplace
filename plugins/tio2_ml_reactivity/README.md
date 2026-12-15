@@ -114,7 +114,7 @@ Formal guide: `documentation/user_guide.pdf` (7 pages); methods manual:
 
 ## Status
 
-Version **1.1.3** — functional skeleton.
+Version **1.1.4** — functional skeleton.
 
 Implemented:
 
@@ -161,11 +161,14 @@ Linux, macOS and Windows.  By default it writes to:
 Linux/macOS: ~/QAH/tio2_ml_reactivity/          Windows: %USERPROFILE%\QAH\tio2_ml_reactivity\
   dataset/dataset.sqlite                          dataset\dataset.sqlite
   dataset/arrays.npz                              dataset\arrays.npz
-  model.onnx                                      model.onnx
 
-Default Wannier90 work directory:
-  Linux/macOS: ~/QAH/plugin_files/tio2_ml_reactivity/wannier
-  Windows:     %USERPROFILE%\QAH\plugin_files\tio2_ml_reactivity\wannier
+Plugin-files workspace (default ONNX output and Wannier90 work directory):
+  Linux/macOS: ~/QAH/plugin_files/tio2_ml_reactivity/
+    model.onnx                                    (Train / ONNX default output)
+    wannier/                                      (Wannier90 default work directory)
+  Windows:     %USERPROFILE%\QAH\plugin_files\tio2_ml_reactivity\
+    model.onnx
+    wannier\
 ```
 
 ## Quick start
