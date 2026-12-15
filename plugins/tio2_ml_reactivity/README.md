@@ -114,7 +114,7 @@ Formal guide: `documentation/user_guide.pdf` (7 pages); methods manual:
 
 ## Status
 
-Version **1.1.5** — functional skeleton.
+Version **1.1.6** — functional skeleton.
 
 Implemented:
 
@@ -176,12 +176,28 @@ Dataset tab → **Import XYZ** (the legacy CP2K input reader is also available).
 ### 2. Compute a Raman spectrum
 
 Spectra tab → select a polarizability file (`.npy`, `.npz` or CSV) → set
-`dt`, temperature, broadening → **Compute spectrum**.
+`dt`, temperature, broadening → **Compute spectrum**.  Click **Demo
+trajectory** to load the shipped illustrative file, or run the same complete
+spectrum generation headless:
+
+```bash
+cd ~/QAH/plugins/python_plugins   # Windows: %USERPROFILE%\QAH\plugins\python_plugins
+PYTHONPATH=$PWD python3 -m tio2_ml_reactivity.cli spectrum \
+  tio2_ml_reactivity/documentation/demo_polarizability_trajectory.npz \
+  --dt 1.0 --temperature 300 --broadening 10 --out raman_demo.csv
+```
 
 Polarizability array shapes:
 
 - `(nframes, 3, 3)`, or
 - `(nframes, 6)` with order `xx, yy, zz, xy, xz, yz`.
+
+The shipped ONNX model is `models/alpha_x_12atom.onnx` (plus `.json` model card
+and `_weights.npz` fallback).  It was trained on 59 finite-field `alpha_xx`
+labels (`documentation/alpha_xx_campaign_labels.csv`; LOO MAE 0.80, R^2 0.82);
+only `xx` is calibrated.  The demo polarizability trajectory is **synthetic**
+(512 frames, 1 fs, modes near 320/500/700 cm^-1), not DFT data; replace it with
+a real full-tensor trajectory `(nframes, 6)` or `(nframes, 3, 3)` for science.
 
 ### 3. Wannier90
 

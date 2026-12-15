@@ -1,7 +1,7 @@
 {
   "name": "TiO2 Raman / Reactivity Workbench",
   "id": "tio2_ml_reactivity",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "author": "Acxel Orozco",
   "description": "QAH workbench for ADOBMD, Wannier90, Raman spectra, ML training and ONNX inference on TiO2 surfaces.",
   "type": "python",

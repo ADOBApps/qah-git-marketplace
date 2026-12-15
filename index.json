@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-15T01:13:29Z",
+  "updated": "2026-12-15T01:39:20Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -2221,9 +2221,19 @@
           "changelog": "TiO2 workbench 1.1.5: whole workspace default moved to QAH/plugin_files/tio2_ml_reactivity (dataset, model.onnx, wannier and CSV/JSON exports), cross-platform via Path.home(); Windows and Linux/macOS documented; manifest workspace updated.",
           "published": "2026-12-15T01:13:29Z",
           "yanked": false
+        },
+        {
+          "version": "1.1.6",
+          "path": "plugins/tio2_ml_reactivity/1.1.6/tio2_ml_reactivity-1.1.6.qplugin.zip",
+          "url": "",
+          "sha256": "faf5fa93cbe3c034298c968edb15b9701270114e096e0bb81eabc92d62dbc0c0",
+          "size": 890959,
+          "changelog": "TiO2 workbench 1.1.6: ships the trained ONNX/model card/NumPy weights, 59 measured campaign alpha_xx labels, a synthetic demo polarizability trajectory (512 frames, 1 fs) and CLI 'spectrum' command; Spectra tab adds a Demo trajectory button so users can execute a complete Raman spectrum generation end-to-end; guide/README updated.",
+          "published": "2026-12-15T01:39:20Z",
+          "yanked": false
         }
       ],
-      "version": "1.1.5"
+      "version": "1.1.6"
     },
     {
       "id": "vaps_poscar_editor",
