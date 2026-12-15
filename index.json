@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "QAH Git Marketplace",
   "description": "Plugins for Quantum Analysis Helper, stored in Git.",
-  "updated": "2026-12-15T01:39:20Z",
+  "updated": "2026-12-15T02:22:42Z",
   "plugins": [
     {
       "id": "adobmd_gui",
@@ -2231,9 +2231,19 @@
           "changelog": "TiO2 workbench 1.1.6: ships the trained ONNX/model card/NumPy weights, 59 measured campaign alpha_xx labels, a synthetic demo polarizability trajectory (512 frames, 1 fs) and CLI 'spectrum' command; Spectra tab adds a Demo trajectory button so users can execute a complete Raman spectrum generation end-to-end; guide/README updated.",
           "published": "2026-12-15T01:39:20Z",
           "yanked": false
+        },
+        {
+          "version": "1.1.7",
+          "path": "plugins/tio2_ml_reactivity/1.1.7/tio2_ml_reactivity-1.1.7.qplugin.zip",
+          "url": "",
+          "sha256": "d90ee5b043e48e9c1a9cdf0d4c690b213dbbef424083f22223db48ebb72193b3",
+          "size": 1016314,
+          "changelog": "TiO2 workbench 1.1.7: replaced synthetic spectrum demo with a real 512-frame full-tensor trajectory from ADOBMD Pedone-potential NVT MD (300 K, dt 2 fs) + GFN2-xTB/PTB numerical finite-field tensors per frame (uniformly scaled to campaign mean alpha_xx; provenance/raw tensors/MD inputs shipped); added spectrum CLI auto dt from npz; documented six-component training decision (deferred) in MODEL_DECISION.md; clarified Wannier90 is optional and updated Dashboard/User Guide.",
+          "published": "2026-12-15T02:22:42Z",
+          "yanked": false
         }
       ],
-      "version": "1.1.6"
+      "version": "1.1.7"
     },
     {
       "id": "vaps_poscar_editor",

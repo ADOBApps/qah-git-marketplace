@@ -114,7 +114,7 @@ Formal guide: `documentation/user_guide.pdf` (7 pages); methods manual:
 
 ## Status
 
-Version **1.1.6** — functional skeleton.
+Version **1.1.7** — functional skeleton.
 
 Implemented:
 
@@ -184,7 +184,7 @@ spectrum generation headless:
 cd ~/QAH/plugins/python_plugins   # Windows: %USERPROFILE%\QAH\plugins\python_plugins
 PYTHONPATH=$PWD python3 -m tio2_ml_reactivity.cli spectrum \
   tio2_ml_reactivity/documentation/demo_polarizability_trajectory.npz \
-  --dt 1.0 --temperature 300 --broadening 10 --out raman_demo.csv
+  --temperature 300 --broadening 10 --out raman_example.csv
 ```
 
 Polarizability array shapes:
@@ -195,9 +195,25 @@ Polarizability array shapes:
 The shipped ONNX model is `models/alpha_x_12atom.onnx` (plus `.json` model card
 and `_weights.npz` fallback).  It was trained on 59 finite-field `alpha_xx`
 labels (`documentation/alpha_xx_campaign_labels.csv`; LOO MAE 0.80, R^2 0.82);
-only `xx` is calibrated.  The demo polarizability trajectory is **synthetic**
-(512 frames, 1 fs, modes near 320/500/700 cm^-1), not DFT data; replace it with
-a real full-tensor trajectory `(nframes, 6)` or `(nframes, 3, 3)` for science.
+only `xx` is calibrated.
+
+The shipped spectrum example (`documentation/demo_polarizability_trajectory.npz`)
+is now a **real full-tensor trajectory**: 512 frames (dt = 2 fs) from a 300 K
+ADOBMD NVT MD run with the Pedone (2006) TiO2 potential, with the full
+polarizability tensor evaluated per frame by the GFN2-xTB/PTB numerical
+finite-field method.  The tensor is uniformly scaled so its mean alpha_xx
+matches the PBE finite-field campaign mean; the normalized Raman line shape is
+invariant to that scalar.  The underlying MD inputs and frames are in
+`documentation/reference_md_pedone_slab12/`.  GFN2-xTB/PTB is semiempirical
+(R = 0.20 against the PBE alpha_xx labels), so this example demonstrates the
+complete spectrum pipeline with real calculated data, not quantitative PBE
+Raman intensities; replace it with DFT/DFPT full-tensor data for production
+science.
+
+Wannier90 is **optional**: `Predict`, `Train / ONNX` and `Spectra` do not use
+Wannier90 at all.  The Wannier90 tab is only for users who want Wannier
+functions/bands/centres; see `documentation/MODEL_DECISION.md` for the
+six-component training decision.
 
 ### 3. Wannier90
 
